@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: bd70a449e4d2cba4d9f1ac4dd47d5766
+guid: 8caf91f11ff42ff4082709796fd131c3
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
@@ -7,38 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Altar
-    second: {fileID: 2100000, guid: c5c9f7d7c1d65d0408ce6bf1df281b7c, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Floor
-    second: {fileID: 2100000, guid: 61087c761f2c0a2498420aed718a468c, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Itens-Atlas
-    second: {fileID: 2100000, guid: 40fd0ebb49084c84a89f3b3c9beae2f2, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Millefair
-    second: {fileID: 2100000, guid: 0de30e34af72f5f4cabffc83801a02bf, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Rock
-    second: {fileID: 2100000, guid: af3b423d23cb2b646a93a49000ce687d, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Tents
-    second: {fileID: 2100000, guid: a19c112ad6dbe064498983025cd3e552, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: blacksmith
-    second: {fileID: 2100000, guid: cd3841c5ecb5b7d42b91365f2552a9cd, type: 2}
+      name: Material
+    second: {fileID: 2100000, guid: cb0235b0a6118c54091f038fe28b1e18, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
