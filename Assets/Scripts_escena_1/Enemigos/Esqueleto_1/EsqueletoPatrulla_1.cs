@@ -1,33 +1,69 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class EsqueletoPatrulla_1 : MonoBehaviour
+[RequireComponent(typeof(CharacterController))]
+public class Esqueleto_1 : MonoBehaviour
 {
-    public float velocidad = 2f;
-    public float distanciaPatrulla = 4f;
+    public float velocidad = 1f;
+    public float velocidadGiro = 90f;   // grados por segundo
+    public float radioMaximo = 10f;     // qué tanto puede alejarse de su punto inicial
 
-    private Vector3 puntoInicial;
-    private Vector3 destino;
-    private Animator animator;
+    int rutina;
+    float cronometro;
+    Animator ani;
+    CharacterController controller;
+    Quaternion angulo;
+    Vector3 puntoInicial;
 
     void Start()
     {
+        ani = GetComponentInChildren<Animator>();
+        controller = GetComponent<CharacterController>();
         puntoInicial = transform.position;
-        destino = puntoInicial + transform.forward * distanciaPatrulla;
-        animator = GetComponent<Animator>();
-        animator.SetBool("isWalking", true);
     }
 
     void Update()
     {
-        transform.position = Vector3.MoveTowards(transform.position, destino, velocidad * Time.deltaTime);
+        Comportamiento_Esqueleto1();
+    }
 
-        Vector3 direccion = (destino - transform.position).normalized;
-        if (direccion != Vector3.zero)
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direccion), Time.deltaTime * 5f);
-
-        if (Vector3.Distance(transform.position, destino) < 0.2f)
+    public void Comportamiento_Esqueleto1()
+    {
+        cronometro += Time.deltaTime;
+        if (cronometro >= 4f)
         {
-            destino = (destino == puntoInicial) ? puntoInicial + transform.forward * distanciaPatrulla : puntoInicial;
+            rutina = Random.Range(0, 2);
+            cronometro = 0;
+        }
+
+        // Si se aleja demasiado, vuelve hacia su punto inicial
+        if (Vector3.Distance(transform.position, puntoInicial) > radioMaximo)
+        {
+            Vector3 dir = puntoInicial - transform.position;
+            dir.y = 0;
+            angulo = Quaternion.LookRotation(dir);
+            rutina = 2;
+        }
+
+        switch (rutina)
+        {
+            case 0:
+                ani.SetBool("walk", false);
+                break;
+
+            case 1:
+                angulo = Quaternion.Euler(0, Random.Range(0f, 360f), 0);
+                rutina = 2;
+                break;
+
+            case 2:
+                transform.rotation = Quaternion.RotateTowards(
+                    transform.rotation, angulo, velocidadGiro * Time.deltaTime);
+                // SimpleMove aplica gravedad y respeta el terrain
+                controller.SimpleMove(transform.forward * velocidad);
+                ani.SetBool("walk", true);
+                break;
         }
     }
 }

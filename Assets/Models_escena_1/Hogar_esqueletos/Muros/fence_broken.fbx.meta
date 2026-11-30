@@ -3,7 +3,12 @@ guid: 0e9678f8910051d42a2d6699e23c09a1
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: halloweenbits_texture
+    second: {fileID: 2800000, guid: 17a9d7f49f0e6fb44982d206bce3cc76, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
