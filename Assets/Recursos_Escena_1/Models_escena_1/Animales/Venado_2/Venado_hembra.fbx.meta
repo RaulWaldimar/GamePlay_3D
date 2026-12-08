@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7e87be35d9adf174b8d7f5a12448398d
+guid: 783343bd6a7a9fc41b8eedda75e0f391
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
@@ -7,28 +7,38 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material
-    second: {fileID: 2100000, guid: bc53bcd3840588945856a4efe1edb0b0, type: 2}
+      name: Eye_Black
+    second: {fileID: 2100000, guid: 41688e27f211c2548be4e7b91d65edde, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.001
-    second: {fileID: 2100000, guid: a8133ca248baf3f448dd20ae666914a4, type: 2}
+      name: Eye_Lighter
+    second: {fileID: 2100000, guid: 188945926efd9c64cb7f8c3e05a0a03e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.003
-    second: {fileID: 2100000, guid: 9af06c71635536a49a769002f0e95551, type: 2}
+      name: Eye_White
+    second: {fileID: 2100000, guid: 883ac572fb37e7649a3539054966261b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.010
-    second: {fileID: 2100000, guid: e2ca784f5f90c8149904ca53dd01f646, type: 2}
+      name: Hooves
+    second: {fileID: 2100000, guid: e20ef39ff06769e45aeb730e9722d5f5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material.011
-    second: {fileID: 2100000, guid: 67112ac6b48b2a748b6cc887571dbd29, type: 2}
+      name: Main
+    second: {fileID: 2100000, guid: 89340b30016bbf84589944e70b1722d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Main_Dark
+    second: {fileID: 2100000, guid: ed743ddfa39b0854eb09e162f2a49a09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Main_Light
+    second: {fileID: 2100000, guid: 07d0f1dbfd8d8574d8dbee4479dee406, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -119,7 +129,7 @@ ModelImporter:
       takeName: Death
       internalID: 4348485665485846014
       firstFrame: 0
-      lastFrame: 33
+      lastFrame: 25
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -148,14 +158,14 @@ ModelImporter:
       takeName: Eating
       internalID: 3673095150341620287
       firstFrame: 0
-      lastFrame: 363
+      lastFrame: 180
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 0
+      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 0
       loopBlendPositionY: 0
@@ -496,7 +506,7 @@ ModelImporter:
       takeName: AnimalArmature|Death
       internalID: 7370985682789098114
       firstFrame: 0
-      lastFrame: 33
+      lastFrame: 25
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -525,7 +535,7 @@ ModelImporter:
       takeName: AnimalArmature|Eating
       internalID: 5845618705403835542
       firstFrame: 0
-      lastFrame: 363
+      lastFrame: 180
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

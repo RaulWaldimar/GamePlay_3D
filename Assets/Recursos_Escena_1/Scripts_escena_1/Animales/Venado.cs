@@ -10,6 +10,9 @@ public class Venado : MonoBehaviour
     public float esperaMin = 2f;
     public float esperaMax = 6f;
 
+    [Header("Comportamiento")]
+    [Range(0f, 1f)] public float probabilidadComer = 0.6f;
+
     [Header("Movimiento")]
     public float velocidadCaminar = 1.5f;
 
@@ -63,8 +66,18 @@ public class Venado : MonoBehaviour
         if (llego && !esperando)
         {
             esperando = true;
-            temporizador = Random.Range(esperaMin, esperaMax);
             if (ani != null) ani.SetBool("walk", false);
+
+            if (Random.value < probabilidadComer)
+            {
+                // Come: espera lo que dura la animación (ajusta a tu gusto)
+                temporizador = Random.Range(8f, 14f);
+                if (ani != null) ani.SetTrigger("eating");
+            }
+            else
+            {
+                temporizador = Random.Range(10f, 12f);
+            }
         }
 
         if (esperando)
