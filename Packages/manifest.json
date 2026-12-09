@@ -2,6 +2,7 @@
   "dependencies": {
     "com.akiojin.unity-mcp-server": "https://github.com/akiojin/unity-mcp-server.git?path=UnityMCPServer/Packages/unity-mcp-server",
     "com.unity.ai.navigation": "2.0.15",
+    "com.unity.cloud.gltfast": "6.21.0",
     "com.unity.collab-proxy": "2.13.6",
     "com.unity.ide.rider": "3.0.39",
     "com.unity.ide.visualstudio": "2.0.27",
