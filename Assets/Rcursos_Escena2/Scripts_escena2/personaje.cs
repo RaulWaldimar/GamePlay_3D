@@ -5,7 +5,8 @@ public class personaje : MonoBehaviour
 {
     [Header("Movimiento")]
     public float velocidadCaminar = 2f;
-    public float velocidadCorrer = 5f;
+    public float velocidadCorrer = 5f;      // trote (Ctrl)
+    public float velocidadSprint = 8f;      // sprint (Shift)
     public float velocidadRotacion = 10f;
     public float fuerzaSalto = 1.2f;
     public float gravedad = -20f;
@@ -35,7 +36,6 @@ public class personaje : MonoBehaviour
     private float pitch = 15f;
     private float proximoAtaque;
     private bool bloqueando;
-    private float suavVel;
 
     void Start()
     {
@@ -93,8 +93,15 @@ public class personaje : MonoBehaviour
         float v = Input.GetAxisRaw("Vertical");
         Vector3 input = new Vector3(h, 0, v).normalized;
 
-        bool corriendo = Input.GetKey(KeyCode.LeftShift) && !bloqueando;
-        float velocidad = bloqueando ? velocidadBloqueando : (corriendo ? velocidadCorrer : velocidadCaminar);
+        bool sprint = Input.GetKey(KeyCode.LeftShift) && !bloqueando;
+        bool trote = Input.GetKey(KeyCode.LeftControl) && !bloqueando;
+
+        float velocidad = velocidadCaminar;
+        float valorAnim = 0.33f;
+
+        if (bloqueando)  { velocidad = velocidadBloqueando; valorAnim = 0.33f; }
+        else if (sprint) { velocidad = velocidadSprint;     valorAnim = 1f; }
+        else if (trote)  { velocidad = velocidadCorrer;     valorAnim = 0.66f; }
 
         // No se mueve mientras ataca
         bool atacando = Time.time < proximoAtaque - (tiempoEntreAtaques * 0.3f);
@@ -123,8 +130,8 @@ public class personaje : MonoBehaviour
         velocidadVertical.y += gravedad * Time.deltaTime;
         controller.Move(velocidadVertical * Time.deltaTime);
 
-        // Animación
-        float objetivo = input.magnitude * (corriendo ? 1f : 0.5f);
+        // Animación: 0 = idle, 0.33 = caminar, 0.66 = trote, 1 = sprint
+        float objetivo = input.magnitude >= 0.1f ? valorAnim : 0f;
         animator.SetFloat("Velocidad", objetivo, 0.1f, Time.deltaTime);
         animator.SetBool("enSuelo", controller.isGrounded);
     }
