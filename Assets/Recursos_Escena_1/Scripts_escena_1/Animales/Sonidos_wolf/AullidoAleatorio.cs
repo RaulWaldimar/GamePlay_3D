@@ -16,6 +16,7 @@ public class AullidoAleatorio : MonoBehaviour
     void Aullar()
     {
         audioSource.pitch = Random.Range(0.9f, 1.1f);
+        audioSource.volume = Random.Range(0.5f, 0.8f);
         audioSource.Play();
         Invoke(nameof(Aullar), Random.Range(esperaMinima, esperaMaxima));
     }

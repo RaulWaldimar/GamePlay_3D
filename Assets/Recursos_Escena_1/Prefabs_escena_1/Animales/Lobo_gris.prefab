@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3193761234491930567}
   - component: {fileID: 5945989355177798713}
   - component: {fileID: 138998310229179919}
+  - component: {fileID: 4018468033486949859}
   m_Layer: 0
   m_Name: Lobo_gris
   m_TagString: Untagged
@@ -115,6 +116,29 @@ MonoBehaviour:
   offsetPies: 0
   inclinarConPendiente: 1
   velocidadInclinacion: 8
+--- !u!136 &4018468033486949859
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9055722746888470001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6283294
+  m_Height: 3.365531
+  m_Direction: 2
+  m_Center: {x: 0, y: 0.69, z: 0}
 --- !u!1001 &8681218576132247971
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6477,8 +6477,9 @@ GameObject:
   - component: {fileID: 4529116985080297991}
   - component: {fileID: 1187955157039294640}
   - component: {fileID: 3739608148914463669}
+  - component: {fileID: -3951034377405772196}
   m_Layer: 0
-  m_Name: Skeleto_Peligro
+  m_Name: Skeleto_error
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6535,15 +6536,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 0}
+  objetivo: {fileID: 0}
   radioPatrulla: 12
   distanciaMinima: 4
   velocidadCaminar: 1.2
+  velocidadCorrer: 4
   suavizadoSpeed: 0.05
   pausaMin: 3
   pausaMax: 8
   probabilidadVariacion: 0.5
   cantidadVariaciones: 4
   estadoIdle: Idle
+  radioAggro: 8
+  radioLeash: 25
+  rangoAtaque: 1.8
+  cooldownAtaque: 2
+  cantidadAtaques: 2
+  danio: 10
+  vida: 100
 --- !u!114 &3739608148914463669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6560,6 +6570,29 @@ MonoBehaviour:
   offsetPies: 0
   inclinarConPendiente: 0
   velocidadInclinacion: 8
+--- !u!136 &-3951034377405772196
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6548282878963007971}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.46
+  m_Height: 2.1
+  m_Direction: 1
+  m_Center: {x: 0.19, y: 0.69, z: 0}
 --- !u!1 &6568702052430726362
 GameObject:
   m_ObjectHideFlags: 0

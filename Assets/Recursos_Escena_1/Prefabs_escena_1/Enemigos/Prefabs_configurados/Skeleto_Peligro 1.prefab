@@ -12,6 +12,9 @@ GameObject:
   - component: {fileID: 929426098941429159}
   - component: {fileID: 7434723261550175137}
   - component: {fileID: 4840866712837869535}
+  - component: {fileID: 2148538354964609562}
+  - component: {fileID: 3287844006438768714}
+  - component: {fileID: 8992735578881748575}
   m_Layer: 0
   m_Name: Skeleto_Peligro 1
   m_TagString: Untagged
@@ -27,7 +30,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4514368241414459407}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 54.623444, y: 20.419632, z: -51.230377}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -69,16 +72,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d94aee7f5a5d7444ad17253d041144d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
+  animator: {fileID: 4415716813118598326}
+  objetivo: {fileID: 0}
   radioPatrulla: 12
   distanciaMinima: 4
   velocidadCaminar: 1.2
+  velocidadCorrer: 4
   suavizadoSpeed: 0.05
   pausaMin: 3
   pausaMax: 8
   probabilidadVariacion: 0.5
   cantidadVariaciones: 4
   estadoIdle: Idle
+  radioAggro: 8
+  radioLeash: 25
+  rangoAtaque: 1.8
+  cooldownAtaque: 2
+  cantidadAtaques: 2
+  danio: 10
+  vida: 100
 --- !u!114 &4840866712837869535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,6 +107,153 @@ MonoBehaviour:
   offsetPies: 0
   inclinarConPendiente: 0
   velocidadInclinacion: 8
+--- !u!136 &2148538354964609562
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4514368241414459407}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.44
+  m_Height: 1.94
+  m_Direction: 1
+  m_Center: {x: 0.18, y: 0.76, z: 0}
+--- !u!82 &3287844006438768714
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4514368241414459407}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &8992735578881748575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4514368241414459407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37a7a21f5dd898c46826a62d96f3ce06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jugador: {fileID: 0}
+  radioDeteccion: 12
+  radioAtaque: 2.5
+  sonidosAlerta:
+  - {fileID: 8300000, guid: 157f77d5d81136447b2d2d16149c834e, type: 3}
+  - {fileID: 8300000, guid: 874fd7fef8822e54e9ab27184bcb4c6f, type: 3}
+  sonidosAtaque:
+  - {fileID: 8300000, guid: bcd5e333f37a4ac47afdf820c02fcb41, type: 3}
+  - {fileID: 8300000, guid: 3f05729a2ada9344db5019079327a517, type: 3}
+  - {fileID: 8300000, guid: d52d2bc38ac648d48b3969333c1be7a6, type: 3}
+  sonidosMuerte:
+  - {fileID: 8300000, guid: 55bdfd0f302ab0e48b2338a078d3cf4d, type: 3}
+  intervaloAtaque: 1.5
+  retardoGolpe: 0.3
+  cooldownAlerta: 10
 --- !u!1001 &1831580674514442520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -155,5 +314,10 @@ PrefabInstance:
 --- !u!4 &1715318458448807427 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1055282568236392219, guid: 21ff515cf6bf0eb4eae368cd3ea6a4af, type: 3}
+  m_PrefabInstance: {fileID: 1831580674514442520}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4415716813118598326 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2606691245837268398, guid: 21ff515cf6bf0eb4eae368cd3ea6a4af, type: 3}
   m_PrefabInstance: {fileID: 1831580674514442520}
   m_PrefabAsset: {fileID: 0}
