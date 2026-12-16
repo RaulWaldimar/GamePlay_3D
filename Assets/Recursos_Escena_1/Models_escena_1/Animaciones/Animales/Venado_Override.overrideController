@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Venado_Override
+  m_Controller: {fileID: 9100000, guid: 010a2fb9428bc9b4cb5210af111238b3, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 3673095150341620287, guid: 7e87be35d9adf174b8d7f5a12448398d, type: 3}
+    m_OverrideClip: {fileID: 3673095150341620287, guid: 783343bd6a7a9fc41b8eedda75e0f391, type: 3}
+  - m_OriginalClip: {fileID: -3100369314251171874, guid: 7e87be35d9adf174b8d7f5a12448398d, type: 3}
+    m_OverrideClip: {fileID: -3100369314251171874, guid: 783343bd6a7a9fc41b8eedda75e0f391, type: 3}
+  - m_OriginalClip: {fileID: 2667949614841947897, guid: 7e87be35d9adf174b8d7f5a12448398d, type: 3}
+    m_OverrideClip: {fileID: 2667949614841947897, guid: 783343bd6a7a9fc41b8eedda75e0f391, type: 3}

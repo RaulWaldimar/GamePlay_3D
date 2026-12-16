@@ -14,7 +14,6 @@ Material:
   m_ValidKeywords:
   - _CUSTOMWIND_ON
   - _SNOWONOFF_ON
-  - _TRANSLUCENCYONOFF_ON
   m_InvalidKeywords:
   - _ALPHAPREMULTIPLY_ON
   - _CUSTOMCOLORSTINTING_ON
@@ -119,7 +118,7 @@ Material:
     - _SnowGradient: 0.7
     - _SpecularHighlights: 1
     - _SrcBlend: 1
-    - _TRANSLUCENCYONOFF: 1
+    - _TRANSLUCENCYONOFF: 0
     - _TransAmbient: 0.7
     - _TransDirect: 1
     - _TransNormal: 0.5
@@ -141,7 +140,7 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _GroundColor: {r: 0.43137255, g: 0.49019608, b: 0.5294118, a: 1}
-    - _TopColor: {r: 0.7254902, g: 0.78431374, b: 0.8235294, a: 1}
+    - _GroundColor: {r: 0.11986476, g: 0.13139021, b: 0.13962269, a: 1}
+    - _TopColor: {r: 0.12523308, g: 0.13839506, b: 0.14716971, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

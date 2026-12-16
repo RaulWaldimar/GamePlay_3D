@@ -9,28 +9,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 65.44621
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 65.44621
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 65.44621
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 371.27
+      value: 371.28168
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.1046
+      value: 5.7407465
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 363.7
+      value: 363.7229
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
       propertyPath: m_LocalRotation.w
@@ -70,14 +58,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6732570017515607570}
+      addedObject: {fileID: 4958151274711742632}
   m_SourcePrefab: {fileID: 100100000, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
 --- !u!1 &5177806910073835254 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e52ad2f258d6a804783750d9d63a98ec, type: 3}
   m_PrefabInstance: {fileID: 5411684229678281639}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &6732570017515607570
+--- !u!65 &4958151274711742632
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -96,5 +84,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.017, y: 0.02106115, z: 0.011351073}
-  m_Center: {x: -0.002, y: 0.010530575, z: -0.0006755374}
+  m_Size: {x: 0.020774, y: 0.02106115, z: 0.011351073}
+  m_Center: {x: -0.0003870004, y: 0.010530575, z: -0.0006755374}

@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-guid: fe75055c3874d104b9b4e4d550dd64d9
+guid: e22ae1e52f5a40b4d9b12395f2ea4b24
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 10
+  serializedVersion: 11
   mipmaps:
     mipMapMode: 0
     enableMipMap: 1
@@ -57,6 +57,7 @@ TextureImporter:
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  applyGammaDecoding: 0
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -91,8 +92,8 @@ TextureImporter:
   assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
-  productId: 202903
-  packageName: Scene Teleportation
+  productId: 228910
+  packageName: FREE Stylized Bear - Forest Animal
   packageVersion: 1.0
-  assetPath: Assets/Scene Teleportation Kit/Art/Textures/eyebrow004.png
-  uploadId: 462286
+  assetPath: Assets/Rcursos_Escena2/asset_modelos/OSO/Art/Animals/Stylized/Bear/Bear_Textures/Stylized_Bear_AO.png
+  uploadId: 516499

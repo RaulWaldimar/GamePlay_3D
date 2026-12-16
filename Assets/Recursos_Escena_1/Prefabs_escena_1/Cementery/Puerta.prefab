@@ -58,14 +58,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 68b8b2328356d4e448b27f9935d9be52, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 9152356144650061099}
+      addedObject: {fileID: 8909858819308262052}
   m_SourcePrefab: {fileID: 100100000, guid: 68b8b2328356d4e448b27f9935d9be52, type: 3}
 --- !u!1 &9062107004146133309 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 68b8b2328356d4e448b27f9935d9be52, type: 3}
   m_PrefabInstance: {fileID: 8143207000255796332}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &9152356144650061099
+--- !u!65 &8909858819308262052
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -64,8 +64,42 @@ PrefabInstance:
       propertyPath: m_Name
       value: tower_ruinas
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d529008912e7d88438ffa3c679d8d73a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d529008912e7d88438ffa3c679d8d73a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6663237326702581322}
   m_SourcePrefab: {fileID: 100100000, guid: d529008912e7d88438ffa3c679d8d73a, type: 3}
+--- !u!1 &8378142009291297092 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d529008912e7d88438ffa3c679d8d73a, type: 3}
+  m_PrefabInstance: {fileID: 8684147436632468501}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &6663237326702581322
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8378142009291297092}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 9018847082159889867, guid: d529008912e7d88438ffa3c679d8d73a, type: 3}
