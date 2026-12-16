@@ -37,6 +37,11 @@ public class lobopatrulla : MonoBehaviour
              "Pasos lentos -> BAJA este valor. Pasos muy rapidos -> SUBELO.")]
     public float velocidadClip = 0.8f;
 
+    [Header("Sonido (llanto al acercarte)")]
+    public AudioSource fuenteAudio;
+    public Transform jugador;
+    public float distanciaSonido = 10f;
+
     enum Estado { Caminando, Rascando, Durmiendo }
     Estado estado = Estado.Caminando;
     bool siguienteEsDormir = false;
@@ -54,6 +59,20 @@ public class lobopatrulla : MonoBehaviour
     {
         cc = GetComponent<CharacterController>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
+
+        if (fuenteAudio == null) fuenteAudio = GetComponent<AudioSource>();
+        if (fuenteAudio != null)
+        {
+            fuenteAudio.playOnAwake = false;
+            fuenteAudio.Stop();
+        }
+
+        if (jugador == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null) jugador = p.transform;
+            else Debug.LogWarning("Lobo: no encontre al jugador. Ponle el Tag Player al Caballero o asignalo en el Inspector.", this);
+        }
 
         if (animator != null)
         {
@@ -121,6 +140,24 @@ public class lobopatrulla : MonoBehaviour
         if (cc.isGrounded) velY = -1f;
         else velY += Physics.gravity.y * Time.deltaTime;
         cc.Move((transform.forward * mov + Vector3.up * velY) * Time.deltaTime);
+
+        ActualizarSonido();
+    }
+
+    void ActualizarSonido()
+    {
+        if (fuenteAudio == null || jugador == null) return;
+
+        float d = Vector3.Distance(transform.position, jugador.position);
+
+        if (d <= distanciaSonido)
+        {
+            if (!fuenteAudio.isPlaying) fuenteAudio.Play();
+        }
+        else if (fuenteAudio.isPlaying)
+        {
+            fuenteAudio.Stop();
+        }
     }
 
     void IniciarAccion()
@@ -189,6 +226,9 @@ public class lobopatrulla : MonoBehaviour
             (centroRango != null ? centroRango.position : transform.position);
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(c, radioRango);
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, distanciaSonido);
 
         if (Application.isPlaying)
         {
