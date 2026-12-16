@@ -1,0 +1,249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &9080552020309191065
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 100010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_Name
+      value: Skeleton
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2493283
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2493283
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2493283
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 141.76405
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 101.13626
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9500000, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: eaca5344a302bdc419872e7a842e955c, type: 2}
+    - target: {fileID: 13700000, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4cc49db52513f784db9a34e7ef487b7f, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7152197275687002379}
+    - targetCorrespondingSourceObject: {fileID: 100010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2444738587477655507}
+    - targetCorrespondingSourceObject: {fileID: 100010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 957230083780797547}
+  m_SourcePrefab: {fileID: 100100000, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+--- !u!1 &9080552020309290803 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100010, guid: 34b69c0b5947e3c4fa7d4dd3caa80fdc, type: 3}
+  m_PrefabInstance: {fileID: 9080552020309191065}
+  m_PrefabAsset: {fileID: 0}
+--- !u!143 &7152197275687002379
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9080552020309290803}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1.6
+  m_Radius: 0.4
+  m_SlopeLimit: 45
+  m_StepOffset: 0.5
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!114 &2444738587477655507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9080552020309290803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722c76a6fbf674544a8d696fe248f5b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vida: 30
+  dano: 8
+  velocidadCaminar: 1
+  tiempoCambioRutina: 4
+  velocidadGiroDeambular: 90
+  rangoVision: 10
+  anguloVision: 120
+  alturaOjos: 1.5
+  capasObstaculos:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  tiempoMemoria: 3
+  tiempoProvocacion: 2.5
+  fuenteSonido: {fileID: 957230083780797547}
+  sonidoProvocar: {fileID: 8300000, guid: d1afe39691952c347b25048b0a628ee3, type: 3}
+  retrasoSonido: 1
+  velocidadPerseguir: 3
+  velocidadGiro: 180
+  distanciaAtaque: 1.8
+  tiempoEntreAtaques: 2
+  giroModeloY: 180
+  gravedad: -20
+--- !u!82 &957230083780797547
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9080552020309290803}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 6
+  MaxDistance: 30
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

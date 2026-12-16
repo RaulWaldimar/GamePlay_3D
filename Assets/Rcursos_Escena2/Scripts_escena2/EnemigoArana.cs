@@ -28,6 +28,7 @@ public class EnemigoArana : MonoBehaviour
     NavMeshAgent agente;
     Animator anim;
     Transform jugador;
+    personaje scriptJugador;
     float proximoAtaque;
     float tiempoEspera;
     bool muerto;
@@ -38,8 +39,8 @@ public class EnemigoArana : MonoBehaviour
         agente = GetComponent<NavMeshAgent>();
         anim = GetComponentInChildren<Animator>();
 
-        GameObject p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) jugador = p.transform;
+        scriptJugador = FindFirstObjectByType<personaje>();
+        if (scriptJugador != null) jugador = scriptJugador.transform;
 
         centroNido = nido != null ? nido.position : transform.position;
 
@@ -51,7 +52,10 @@ public class EnemigoArana : MonoBehaviour
     {
         if (muerto) return;
 
-        float dist = jugador != null
+        // Si el caballero murió, la araña lo ignora y vuelve a patrullar
+        bool jugadorVivo = jugador != null && scriptJugador != null && !scriptJugador.muerto;
+
+        float dist = jugadorVivo
             ? Vector3.Distance(transform.position, jugador.position)
             : float.MaxValue;
 
@@ -112,14 +116,9 @@ public class EnemigoArana : MonoBehaviour
 
         if (Time.time >= proximoAtaque)
         {
-            proximoAtaque = Time.time + tiempoEspera_Ataque();
+            proximoAtaque = Time.time + tiempoEntreAtaques;
             Atacar();
         }
-    }
-
-    float tiempoEspera_Ataque()
-    {
-        return tiempoEntreAtaques;
     }
 
     void Girar(Vector3 direccion)
@@ -138,8 +137,7 @@ public class EnemigoArana : MonoBehaviour
             anim.SetTrigger("atacar");
         }
 
-        personaje p = jugador.GetComponent<personaje>();
-        if (p != null) p.RecibirDano(dano);
+        if (scriptJugador != null) scriptJugador.RecibirDano(dano);
     }
 
     public void RecibirDano(int cantidad)
@@ -151,8 +149,9 @@ public class EnemigoArana : MonoBehaviour
         {
             muerto = true;
             agente.isStopped = true;
+            agente.enabled = false; 
             if (anim != null) anim.SetTrigger("morir");
-            Destroy(gameObject, 3f);
+            Destroy(gameObject, 4f);
         }
         else if (anim != null)
         {

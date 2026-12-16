@@ -68,7 +68,7 @@ public class EnemigoEsqueleto : MonoBehaviour
 
     void Update()
     {
-        if (muerto) { AplicarGravedad(Vector3.zero); return; }
+        if (muerto) return;
 
         bool ve = VeAlPersonaje();
         if (ve) ultimaVezVisto = Time.time;
