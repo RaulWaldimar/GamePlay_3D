@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Fungalido_verde_Override
+  m_Controller: {fileID: 9100000, guid: eec03184728a13844991a4d8fae284d2, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 4792459569238397722, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: 7736551166694512987, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: -7344049702996398317, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: -4554200437287528164, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: 847036584453359758, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: -4882312822029240807, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: 6017776470341710650, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: -1557185654231993393, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: -3749581901251912878, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: -8338335212421594448, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: 5731320960419748869, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: 9032335537362731945, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: -1254250144820320885, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: 5068126163968193955, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
+  - m_OriginalClip: {fileID: -2372469631667416392, guid: e6dafc381fb9a7741bff2f477ed4968a, type: 3}
+    m_OverrideClip: {fileID: 8346263501856475912, guid: f19a197f3294971418ce8d9f63c52f50, type: 3}
