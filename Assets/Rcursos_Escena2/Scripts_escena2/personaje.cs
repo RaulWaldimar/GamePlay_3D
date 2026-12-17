@@ -119,7 +119,7 @@ public class personaje : MonoBehaviour
         }
     }
 
-    // Daña a las arañas y esqueletos que estén delante, por distancia y ángulo
+    // Daña a los enemigos que estén delante, por distancia y ángulo
     System.Collections.IEnumerator GolpearConRetraso()
     {
         yield return new WaitForSeconds(retrasoGolpe);
@@ -137,6 +137,13 @@ public class personaje : MonoBehaviour
         {
             if (EstaEnRango(e.transform))
                 e.RecibirDano(danoAtaque);
+        }
+
+        Fungalido[] fungalidos = FindObjectsByType<Fungalido>(FindObjectsSortMode.None);
+        foreach (Fungalido f in fungalidos)
+        {
+            if (EstaEnRango(f.transform))
+                f.RecibirDanio(danoAtaque);
         }
     }
 
@@ -211,6 +218,12 @@ public class personaje : MonoBehaviour
 
         if (tieneMoverX) animator.SetFloat("MoverX", input.x * valorAnim, 0.1f, Time.deltaTime);
         if (tieneMoverZ) animator.SetFloat("MoverZ", input.z * valorAnim, 0.1f, Time.deltaTime);
+    }
+
+    // Fungalido llama a "RecibirDanio" (con i): se redirige a RecibirDano
+    public void RecibirDanio(int cantidad)
+    {
+        RecibirDano(cantidad);
     }
 
     // Los enemigos llaman a esta función para hacer daño
