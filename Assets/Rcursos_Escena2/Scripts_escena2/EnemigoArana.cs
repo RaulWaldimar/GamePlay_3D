@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class EnemigoArana : MonoBehaviour
+public class EnemigoArana : MonoBehaviour, IDanable
 {
     [Header("Estadísticas")]
     public int vida = 20;
@@ -34,13 +34,19 @@ public class EnemigoArana : MonoBehaviour
     bool muerto;
     Vector3 centroNido;
 
+    public bool EstaMuerto => muerto;
+
     void Start()
     {
         agente = GetComponent<NavMeshAgent>();
         anim = GetComponentInChildren<Animator>();
 
-        scriptJugador = FindFirstObjectByType<personaje>();
-        if (scriptJugador != null) jugador = scriptJugador.transform;
+        scriptJugador = CombateUtil.BuscarJugador();
+        if (scriptJugador != null)
+        {
+            jugador = scriptJugador.transform;
+            CombateUtil.IgnorarColisionConJugador(gameObject, jugador);
+        }
 
         centroNido = nido != null ? nido.position : transform.position;
 
@@ -52,14 +58,18 @@ public class EnemigoArana : MonoBehaviour
     {
         if (muerto) return;
 
+        if (jugador != null)
+            CombateUtil.MantenerDistanciaDelJugador(transform, jugador, agente, null, 2.2f);
+
         // Si el caballero murió, la araña lo ignora y vuelve a patrullar
         bool jugadorVivo = jugador != null && scriptJugador != null && !scriptJugador.muerto;
 
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.6f);
         float dist = jugadorVivo
             ? Vector3.Distance(transform.position, jugador.position)
             : float.MaxValue;
 
-        if (dist <= rangoAtaque)
+        if (dist <= rangoEfectivo)
             Atacando();
         else if (dist <= rangoDeteccion)
             Persiguiendo();
@@ -67,11 +77,11 @@ public class EnemigoArana : MonoBehaviour
             Patrullando();
 
         // Girar hacia donde camina
-        if (dist > rangoAtaque && agente.velocity.sqrMagnitude > 0.05f)
+        if (dist > rangoEfectivo && agente.velocity.sqrMagnitude > 0.05f)
             Girar(agente.velocity);
 
         // Animación de caminar (siempre refleja el movimiento real)
-        if (anim != null)
+        if (CombateUtil.AnimatorListo(anim))
             anim.SetFloat("Velocidad", agente.velocity.magnitude, 0.1f, Time.deltaTime);
     }
 
@@ -148,12 +158,25 @@ public class EnemigoArana : MonoBehaviour
         if (vida <= 0)
         {
             muerto = true;
-            agente.isStopped = true;
-            agente.enabled = false; 
-            if (anim != null) anim.SetTrigger("morir");
-            Destroy(gameObject, 4f);
+            if (agente.isOnNavMesh)
+            {
+                agente.ResetPath();
+                agente.isStopped = true;
+            }
+            agente.enabled = false;
+            foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
+            if (CombateUtil.TieneParametro(anim, "morir"))
+            {
+                CombateUtil.PrepararAnimatorParaMuerte(anim);
+                anim.SetTrigger("morir");
+                Destroy(gameObject, 4f);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
-        else if (anim != null)
+        else if (CombateUtil.AnimatorListo(anim))
         {
             anim.SetTrigger("dano");
         }

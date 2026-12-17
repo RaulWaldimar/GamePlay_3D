@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class Portal : MonoBehaviour
 {
     public string nombreEscenaSiguiente = "Escena3";
+    public bool requiereTodasLasPiedras = false;
 
     [Header("Objetos")]
     public GameObject bloqueo;          // pared invisible que impide pasar
@@ -13,6 +14,14 @@ public class Portal : MonoBehaviour
 
     void Start()
     {
+        if (!requiereTodasLasPiedras)
+        {
+            abierto = true;
+            if (bloqueo != null) bloqueo.SetActive(false);
+            if (efectoAbierto != null) efectoAbierto.SetActive(true);
+            return;
+        }
+
         if (GestorPiedras.Instancia != null)
         {
             GestorPiedras.Instancia.AlCambiarPiedras += Actualizar;

@@ -317,7 +317,7 @@ AnimatorStateTransition:
   m_TransitionDuration: 0.25
   m_TransitionOffset: 0
   m_ExitTime: 0.6875
-  m_HasExitTime: 0
+  m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -617,7 +617,6 @@ AnimatorStateMachine:
   - {fileID: -5844589074693096193}
   - {fileID: -4049455592656207722}
   - {fileID: 2724008706915307904}
-  - {fileID: -7559369443232335582}
   - {fileID: -1340208340488737326}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}

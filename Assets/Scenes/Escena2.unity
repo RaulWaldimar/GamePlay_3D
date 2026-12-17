@@ -38407,6 +38407,22 @@ PrefabInstance:
       propertyPath: puntoInicio
       value: 
       objectReference: {fileID: 156218646}
+    - target: {fileID: 7127690471601305462, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
+      propertyPath: velocidadCorrer
+      value: 4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7127690471601305462, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
+      propertyPath: velocidadSprint
+      value: 5.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7127690471601305462, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
+      propertyPath: velocidadCaminar
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7127690471601305462, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
+      propertyPath: cantidadRegeneracion
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7857992776685943055, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
       propertyPath: escudoPrefab
       value: 

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class EsqueletoPatrulla : MonoBehaviour
+public class EsqueletoPatrulla : MonoBehaviour, IDanable
 {
     enum Estado { Patrulla, Persecucion, Ataque, Regreso, Muerto }
 
@@ -30,20 +30,24 @@ public class EsqueletoPatrulla : MonoBehaviour
     public string estadoIdle = "Idle";
 
     [Header("Combate (estilo WoW)")]
-    public float radioAggro = 8f;          // a qué distancia te detecta
-    public float radioLeash = 25f;         // máx. distancia desde su origen antes de rendirse
-    public float rangoAtaque = 1.8f;
+    public float radioAggro = 10f;
+    public float radioLeash = 25f;
+    public float rangoAtaque = 2.0f;
     public float cooldownAtaque = 2f;
-    public int cantidadAtaques = 2;        // AttackUnarmed_var_1 y _2
+    public int cantidadAtaques = 2;
     public float danio = 10f;
     public float vida = 100f;
 
     NavMeshAgent agent;
+    personaje scriptJugador;
     Estado estado = Estado.Patrulla;
     Vector3 origen;
     bool pausando;
     float timerPausa, timerVariacion, timerAtaque;
     bool variacionHecha;
+    bool tieneSpeed, tieneIdleVar, tieneIdleExtra, tieneAttack, tieneAttackVar, tieneDead, tieneHit;
+
+    public bool EstaMuerto => estado == Estado.Muerto;
 
     void Awake()
     {
@@ -54,23 +58,48 @@ public class EsqueletoPatrulla : MonoBehaviour
     void Start()
     {
         origen = transform.position;
+        if (vida <= 0f) vida = 100f;
         agent.speed = velocidadCaminar;
-        if (objetivo == null)
-        {
-            var p = GameObject.FindWithTag("Player");
-            if (p != null) objetivo = p.transform;
-        }
+
+        tieneSpeed     = CombateUtil.TieneParametro(animator, "Speed");
+        tieneIdleVar   = CombateUtil.TieneParametro(animator, "IdleVar");
+        tieneIdleExtra = CombateUtil.TieneParametro(animator, "IdleExtra");
+        tieneAttack    = CombateUtil.TieneParametro(animator, "Attack");
+        tieneAttackVar = CombateUtil.TieneParametro(animator, "AttackVar");
+        tieneDead      = CombateUtil.TieneParametro(animator, "Dead");
+        tieneHit       = CombateUtil.TieneParametro(animator, "Hit");
+
+        BuscarJugador();
         IniciarPausa();
+    }
+
+    void BuscarJugador()
+    {
+        if (scriptJugador == null)
+        {
+            scriptJugador = objetivo != null
+                ? objetivo.GetComponentInParent<personaje>()
+                : CombateUtil.BuscarJugador();
+        }
+        if (scriptJugador != null)
+        {
+            objetivo = scriptJugador.transform;
+            CombateUtil.IgnorarColisionConJugador(gameObject, objetivo);
+        }
     }
 
     void Update()
     {
         if (estado == Estado.Muerto) return;
+        if (objetivo == null || scriptJugador == null) BuscarJugador();
+        if (objetivo != null)
+            CombateUtil.MantenerDistanciaDelJugador(transform, objetivo, agent, null, 1.8f);
 
         float velocidad = (pausando || estado == Estado.Ataque)
             ? agent.velocity.magnitude
             : Mathf.Max(agent.velocity.magnitude, agent.desiredVelocity.magnitude);
-        animator.SetFloat("Speed", velocidad, suavizadoSpeed, Time.deltaTime);
+        if (tieneSpeed)
+            animator.SetFloat("Speed", velocidad, suavizadoSpeed, Time.deltaTime);
 
         switch (estado)
         {
@@ -81,7 +110,6 @@ public class EsqueletoPatrulla : MonoBehaviour
         }
     }
 
-    // ---------- PATRULLA ----------
     void UpdatePatrulla()
     {
         if (CaballeroEnAggro()) { Enganchar(); return; }
@@ -94,27 +122,26 @@ public class EsqueletoPatrulla : MonoBehaviour
             if (!variacionHecha && timerVariacion <= 0f)
             {
                 variacionHecha = true;
-                if (Random.value < probabilidadVariacion &&
+                if (tieneIdleExtra && Random.value < probabilidadVariacion &&
+                    CombateUtil.AnimatorListo(animator) &&
                     animator.GetCurrentAnimatorStateInfo(0).IsName(estadoIdle))
                 {
-                    animator.SetInteger("IdleVar", Random.Range(1, cantidadVariaciones + 1));
+                    if (tieneIdleVar) animator.SetInteger("IdleVar", Random.Range(1, cantidadVariaciones + 1));
                     animator.SetTrigger("IdleExtra");
                 }
             }
             if (timerPausa <= 0f) ElegirDestino();
         }
-        else if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.2f)
+        else if (agent.isOnNavMesh && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.2f)
         {
             IniciarPausa();
         }
     }
 
-    // ---------- PERSECUCIÓN ----------
     void UpdatePersecucion()
     {
-        if (objetivo == null) { Regresar(); return; }
+        if (!JugadorVivo()) { Regresar(); return; }
 
-        // Leash: si te alejas mucho o él se aleja de su zona, se resetea
         if (Distancia(transform.position, origen) > radioLeash ||
             Distancia(transform.position, objetivo.position) > radioAggro * 2.5f)
         {
@@ -122,113 +149,151 @@ public class EsqueletoPatrulla : MonoBehaviour
             return;
         }
 
-        agent.SetDestination(objetivo.position);
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+            Vector3 destino = CombateUtil.PosicionCercaSinEncimarse(transform.position, objetivo.position, 1.95f);
+            agent.SetDestination(destino);
+        }
 
-        if (Distancia(transform.position, objetivo.position) <= rangoAtaque)
+        if (Distancia(transform.position, objetivo.position) <= rangoEfectivo)
         {
             estado = Estado.Ataque;
-            agent.isStopped = true;
-            timerAtaque = 0.3f; // pequeño retraso antes del primer golpe
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
+            }
+            timerAtaque = 0.25f;
         }
     }
 
-    // ---------- ATAQUE ----------
     void UpdateAtaque()
     {
-        if (objetivo == null) { Regresar(); return; }
+        if (!JugadorVivo()) { Regresar(); return; }
 
-        // Mirar al caballero
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+
         Vector3 dir = objetivo.position - transform.position; dir.y = 0f;
         if (dir.sqrMagnitude > 0.01f)
             transform.rotation = Quaternion.Slerp(transform.rotation,
                 Quaternion.LookRotation(dir), 10f * Time.deltaTime);
 
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
         float d = Distancia(transform.position, objetivo.position);
 
-        // Si se aleja, vuelve a perseguir (sin cortar un ataque en curso)
-        if (d > rangoAtaque + 0.6f && timerAtaque <= 0f)
+        if (d > rangoEfectivo + 0.5f && timerAtaque <= 0f)
         {
             estado = Estado.Persecucion;
             agent.speed = velocidadCorrer;
-            agent.isStopped = false;
+            if (agent.isOnNavMesh) agent.isStopped = false;
             return;
         }
 
         timerAtaque -= Time.deltaTime;
-        if (timerAtaque <= 0f && d <= rangoAtaque + 0.6f)
+        if (timerAtaque <= 0f && d <= rangoEfectivo + 0.5f)
         {
-            animator.SetInteger("AttackVar", Random.Range(1, cantidadAtaques + 1));
-            animator.SetTrigger("Attack");
+            if (tieneAttackVar) animator.SetInteger("AttackVar", Random.Range(1, cantidadAtaques + 1));
+            if (tieneAttack) animator.SetTrigger("Attack");
             timerAtaque = cooldownAtaque;
-            Invoke(nameof(Golpe), 0.5f); // ajusta al momento del impacto del clip
+            Invoke(nameof(Golpe), 0.45f);
         }
     }
 
-    // Se ejecuta cuando el golpe "conecta". Ajusta el 0.5f de arriba al clip
-    // (o llámalo desde un Animation Event si prefieres precisión).
     void Golpe()
     {
-        if (estado != Estado.Ataque || objetivo == null) return;
-        if (Distancia(transform.position, objetivo.position) > rangoAtaque + 0.6f) return;
+        if (estado != Estado.Ataque || !JugadorVivo()) return;
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
+        if (Distancia(transform.position, objetivo.position) > rangoEfectivo + 0.7f) return;
 
-        // Cambia esto por la vida real del caballero (el script que tu compañero hizo):
-        // objetivo.GetComponent<VidaCaballero>()?.RecibirDanio(danio);
-        Debug.Log($"{name} golpea al caballero por {danio}");
+        if (scriptJugador != null)
+            scriptJugador.RecibirDano(Mathf.RoundToInt(danio));
     }
 
-    // ---------- REGRESO (evade) ----------
     void Regresar()
     {
         estado = Estado.Regreso;
         CancelInvoke(nameof(Golpe));
-        animator.ResetTrigger("Attack");
+        if (tieneAttack) animator.ResetTrigger("Attack");
         agent.speed = velocidadCorrer;
-        agent.isStopped = false;
-        agent.SetDestination(origen);
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+            agent.SetDestination(origen);
+        }
     }
 
     void UpdateRegreso()
     {
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.3f)
+        if (!agent.isOnNavMesh || (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.3f))
         {
             estado = Estado.Patrulla;
             agent.speed = velocidadCaminar;
-            vida = 100f; // en WoW se cura al resetear
+            vida = 100f;
             IniciarPausa();
         }
     }
 
-    // ---------- DAÑO Y MUERTE ----------
+    public void RecibirDano(int cantidad)
+    {
+        RecibirDanio(cantidad);
+    }
+
     public void RecibirDanio(float cantidad)
     {
         if (estado == Estado.Muerto) return;
         vida -= cantidad;
         if (vida <= 0f) { Morir(); return; }
-        if (estado == Estado.Patrulla) Enganchar(); // aggro por daño
+        if (tieneHit) animator.SetTrigger("Hit");
+        if (estado == Estado.Patrulla || estado == Estado.Regreso) Enganchar();
     }
 
     void Morir()
     {
         estado = Estado.Muerto;
         CancelInvoke();
-        agent.isStopped = true;
+        if (agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+            agent.isStopped = true;
+        }
         agent.enabled = false;
-        animator.SetBool("Dead", true);
+        foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
+
+        if (tieneDead)
+        {
+            CombateUtil.PrepararAnimatorParaMuerte(animator);
+            animator.SetBool("Dead", true);
+            Destroy(gameObject, 5f);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
-    // ---------- AUXILIARES ----------
+    bool JugadorVivo()
+    {
+        return objetivo != null && (scriptJugador == null || !scriptJugador.muerto);
+    }
+
     void Enganchar()
     {
         estado = Estado.Persecucion;
         pausando = false;
-        animator.ResetTrigger("IdleExtra");
+        if (tieneIdleExtra) animator.ResetTrigger("IdleExtra");
         agent.speed = velocidadCorrer;
-        agent.isStopped = false;
+        if (agent.isOnNavMesh) agent.isStopped = false;
     }
 
     bool CaballeroEnAggro()
     {
-        return objetivo != null &&
+        return JugadorVivo() &&
                Distancia(transform.position, objetivo.position) <= radioAggro &&
                Distancia(objetivo.position, origen) <= radioLeash;
     }
@@ -242,7 +307,7 @@ public class EsqueletoPatrulla : MonoBehaviour
     void IniciarPausa()
     {
         pausando = true;
-        agent.isStopped = true;
+        if (agent.isOnNavMesh) agent.isStopped = true;
         timerPausa = Random.Range(pausaMin, pausaMax);
         timerVariacion = Random.Range(1f, Mathf.Max(1.1f, timerPausa - 1f));
         variacionHecha = false;
@@ -250,6 +315,7 @@ public class EsqueletoPatrulla : MonoBehaviour
 
     void ElegirDestino()
     {
+        if (!agent.isOnNavMesh) return;
         for (int i = 0; i < 10; i++)
         {
             Vector2 c = Random.insideUnitCircle * radioPatrulla;

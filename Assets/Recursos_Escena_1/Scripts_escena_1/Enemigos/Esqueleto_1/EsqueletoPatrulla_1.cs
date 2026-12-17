@@ -1,29 +1,37 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
-public class Esqueleto_1 : MonoBehaviour
+public class Esqueleto_1 : MonoBehaviour, IDanable
 {
     [Header("Patrulla")]
     public float velocidad = 1f;
-    public float velocidadGiro = 90f;   // grados por segundo
-    public float radioMaximo = 10f;     // qué tanto puede alejarse de su punto inicial
+    public float velocidadGiro = 90f;
+    public float radioMaximo = 10f;
 
     [Header("Persecución y ataque")]
     public Transform jugador;
-    public float rangoDeteccion = 8f;
-    public float rangoAtaque = 2.5f;
+    public float rangoDeteccion = 10f;
+    public float rangoAtaque = 2.2f;
     public float velocidadCorrer = 3f;
-    public float cooldownAtaque = 0.5f;
+    public float cooldownAtaque = 1.5f;
+    public float retrasoGolpe = 0.35f;
+
+    [Header("Combate")]
+    public int vida = 100;
+    public int danio = 10;
 
     float tiempoUltimoAtaque;
     int rutina;
     float cronometro;
+    bool muerto;
     Animator ani;
     CharacterController controller;
+    personaje scriptJugador;
     Quaternion angulo;
     Vector3 puntoInicial;
+    bool tieneWalk, tieneRun, tieneAttack, tieneDead, tieneHit;
+
+    public bool EstaMuerto => muerto;
 
     void Start()
     {
@@ -31,30 +39,48 @@ public class Esqueleto_1 : MonoBehaviour
         controller = GetComponent<CharacterController>();
         puntoInicial = transform.position;
         angulo = transform.rotation;
+        if (vida <= 0) vida = 100;
 
-        if (ani == null)
-            Debug.LogError("Esqueleto_1: no se encontró un Animator en " + name);
+        tieneWalk   = CombateUtil.TieneParametro(ani, "walk");
+        tieneRun    = CombateUtil.TieneParametro(ani, "run");
+        tieneAttack = CombateUtil.TieneParametro(ani, "attack");
+        tieneDead   = CombateUtil.TieneParametro(ani, "Dead");
+        tieneHit    = CombateUtil.TieneParametro(ani, "Hit");
 
-        // Si no se arrastró el jugador, lo busca por el tag "Player"
-        if (jugador == null)
+        BuscarJugador();
+    }
+
+    void BuscarJugador()
+    {
+        if (scriptJugador == null)
         {
-            GameObject obj = GameObject.FindGameObjectWithTag("Player");
-            if (obj != null) jugador = obj.transform;
-            else Debug.LogWarning("Esqueleto_1: no hay jugador asignado ni ningún objeto con el tag Player.");
+            scriptJugador = jugador != null
+                ? jugador.GetComponentInParent<personaje>()
+                : CombateUtil.BuscarJugador();
+        }
+        if (scriptJugador != null)
+        {
+            jugador = scriptJugador.transform;
+            CombateUtil.IgnorarColisionConJugador(gameObject, jugador);
         }
     }
 
     void Update()
     {
+        if (muerto) return;
+        if (jugador == null || scriptJugador == null) BuscarJugador();
+        if (jugador != null)
+            CombateUtil.MantenerDistanciaDelJugador(transform, jugador, null, controller, 1.8f);
         Comportamiento_Esqueleto1();
     }
 
     public void Comportamiento_Esqueleto1()
     {
-        // ---------- Persecución y ataque ----------
-        if (jugador != null)
+        bool jugadorVivo = jugador != null && (scriptJugador == null || !scriptJugador.muerto);
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
+
+        if (jugadorVivo)
         {
-            // Distancia en horizontal (ignora diferencias de altura del pivote)
             Vector3 dir = jugador.position - transform.position;
             dir.y = 0;
             float dist = dir.magnitude;
@@ -69,30 +95,35 @@ public class Esqueleto_1 : MonoBehaviour
                         velocidadGiro * 2f * Time.deltaTime);
                 }
 
-                if (dist > rangoAtaque)
+                if (dist > rangoEfectivo)
                 {
                     controller.SimpleMove(transform.forward * velocidadCorrer);
-                    ani.SetBool("walk", true);
-                    ani.SetBool("run", true);
+                    if (tieneWalk) ani.SetBool("walk", true);
+                    if (tieneRun) ani.SetBool("run", true);
                 }
                 else
                 {
-                    ani.SetBool("run", false);
-                    ani.SetBool("walk", false);
+                    controller.SimpleMove(Vector3.zero);
+                    if (tieneRun) ani.SetBool("run", false);
+                    if (tieneWalk) ani.SetBool("walk", false);
 
                     if (Time.time - tiempoUltimoAtaque >= cooldownAtaque)
                     {
-                        ani.SetTrigger("attack");
+                        if (tieneAttack) ani.SetTrigger("attack");
                         tiempoUltimoAtaque = Time.time;
-                        Debug.Log("Esqueleto ataca. Distancia: " + dist);
+                        Invoke(nameof(AplicarDanio), retrasoGolpe);
                     }
                 }
-                return; // salta el comportamiento de patrulla
+                return;
             }
             else
             {
-                ani.SetBool("run", false);
+                if (tieneRun) ani.SetBool("run", false);
             }
+        }
+        else
+        {
+            if (tieneRun) ani.SetBool("run", false);
         }
 
         // ---------- Patrulla ----------
@@ -103,22 +134,18 @@ public class Esqueleto_1 : MonoBehaviour
             cronometro = 0;
         }
 
-        // Si se aleja demasiado, vuelve hacia su punto inicial
         if (Vector3.Distance(transform.position, puntoInicial) > radioMaximo)
         {
             Vector3 dir = puntoInicial - transform.position;
             dir.y = 0;
-            if (dir != Vector3.zero)
-            {
-                angulo = Quaternion.LookRotation(dir);
-            }
+            if (dir != Vector3.zero) angulo = Quaternion.LookRotation(dir);
             rutina = 2;
         }
 
         switch (rutina)
         {
             case 0:
-                ani.SetBool("walk", false);
+                if (tieneWalk) ani.SetBool("walk", false);
                 break;
 
             case 1:
@@ -130,8 +157,46 @@ public class Esqueleto_1 : MonoBehaviour
                 transform.rotation = Quaternion.RotateTowards(
                     transform.rotation, angulo, velocidadGiro * Time.deltaTime);
                 controller.SimpleMove(transform.forward * velocidad);
-                ani.SetBool("walk", true);
+                if (tieneWalk) ani.SetBool("walk", true);
                 break;
+        }
+    }
+
+    void AplicarDanio()
+    {
+        if (muerto || jugador == null || scriptJugador == null || scriptJugador.muerto) return;
+        Vector3 dir = jugador.position - transform.position;
+        dir.y = 0f;
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
+        if (dir.magnitude <= rangoEfectivo + 0.7f)
+            scriptJugador.RecibirDano(danio);
+    }
+
+    public void RecibirDano(int cantidad)
+    {
+        if (muerto) return;
+        vida -= cantidad;
+        if (vida <= 0)
+        {
+            muerto = true;
+            CancelInvoke();
+            controller.enabled = false;
+            foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
+            if (tieneDead)
+            {
+                CombateUtil.PrepararAnimatorParaMuerte(ani);
+                ani.SetBool("Dead", true);
+                Destroy(gameObject, 5f);
+            }
+            else
+            {
+                // Sin animación de muerte configurada: desaparece inmediatamente
+                Destroy(gameObject);
+            }
+        }
+        else if (tieneHit)
+        {
+            ani.SetTrigger("Hit");
         }
     }
 }
