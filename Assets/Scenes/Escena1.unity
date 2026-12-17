@@ -138754,6 +138754,96 @@ CapsuleCollider:
   m_Height: 9.6804905
   m_Direction: 1
   m_Center: {x: 0, y: 2.9387202, z: 0}
+--- !u!1001 &1108372933
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1270716977}
+    m_Modifications:
+    - target: {fileID: 244208453467320613, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.55599993
+      objectReference: {fileID: 0}
+    - target: {fileID: 244208453467320613, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.83118236
+      objectReference: {fileID: 0}
+    - target: {fileID: 244208453467320613, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 112.441
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -258
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -352
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2919682839778485296, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: nombreEscenaSiguiente
+      value: Escena2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6444094453929288087, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9269753
+      objectReference: {fileID: 0}
+    - target: {fileID: 6444094453929288087, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.37512255
+      objectReference: {fileID: 0}
+    - target: {fileID: 6444094453929288087, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -44.064
+      objectReference: {fileID: 0}
+    - target: {fileID: 6624596873490645985, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+      propertyPath: m_Name
+      value: Portal
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+--- !u!4 &1108372934 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 481016472009301374, guid: 919ee899d4bf71d46aebb293ffb4db1d, type: 3}
+  m_PrefabInstance: {fileID: 1108372933}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1109446044
 GameObject:
   m_ObjectHideFlags: 0
@@ -140076,11 +140166,6 @@ CapsuleCollider:
   m_Height: 3.9806921
   m_Direction: 1
   m_Center: {x: 0, y: 1.2123935, z: 0}
---- !u!4 &1118563159 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6145384296233499387, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
-  m_PrefabInstance: {fileID: 1684520454}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1118736605
 GameObject:
   m_ObjectHideFlags: 0
@@ -156768,6 +156853,7 @@ Transform:
   - {fileID: 1825804859}
   - {fileID: 1819681762}
   - {fileID: 1221239587}
+  - {fileID: 1108372934}
   m_Father: {fileID: 1791027504}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1271190794
@@ -504973,7 +505059,7 @@ PrefabInstance:
     - target: {fileID: 2340547735254279449, guid: 516cb83eab2408b49996d243c16b3ea1, type: 3}
       propertyPath: objetivo
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 5471299769231929194, guid: 516cb83eab2408b49996d243c16b3ea1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -131.15582
@@ -523865,11 +523951,11 @@ PrefabInstance:
     - target: {fileID: 7434723261550175137, guid: 7da04b95c68366a4f9855a9004c8c569, type: 3}
       propertyPath: objetivo
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 8992735578881748575, guid: 7da04b95c68366a4f9855a9004c8c569, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -524260,7 +524346,7 @@ PrefabInstance:
     - target: {fileID: 2340547735254279449, guid: 516cb83eab2408b49996d243c16b3ea1, type: 3}
       propertyPath: objetivo
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 5471299769231929194, guid: 516cb83eab2408b49996d243c16b3ea1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -75.964905
@@ -525598,7 +525684,7 @@ PrefabInstance:
     - target: {fileID: 3071474399787939544, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 5735512145476917887, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
       propertyPath: m_Name
       value: Fungalido_green 1
@@ -525887,7 +525973,7 @@ PrefabInstance:
     - target: {fileID: 3943509271122155026, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 5887092897999460758, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
       propertyPath: m_Name
       value: Fungalido_Blue
@@ -525970,7 +526056,7 @@ PrefabInstance:
     - target: {fileID: 3859425870142521177, guid: 90c899d66de4df740b0882b0693ac1dd, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 3940979953621465689, guid: 90c899d66de4df740b0882b0693ac1dd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 19.169006
@@ -526018,7 +526104,7 @@ PrefabInstance:
     - target: {fileID: 6428217423253535997, guid: 90c899d66de4df740b0882b0693ac1dd, type: 3}
       propertyPath: caballero
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -526198,7 +526284,7 @@ PrefabInstance:
     - target: {fileID: 7660150743878803699, guid: a708c4c9528441d40a1192e0c65ff705, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -526337,11 +526423,11 @@ PrefabInstance:
     - target: {fileID: 2476433138788688449, guid: dfdd611395db7b441b7114824c2d5883, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 7190748439437711077, guid: dfdd611395db7b441b7114824c2d5883, type: 3}
       propertyPath: objetivo
       value: 
-      objectReference: {fileID: 1118563159}
+      objectReference: {fileID: 0}
     - target: {fileID: 8030254916142107005, guid: dfdd611395db7b441b7114824c2d5883, type: 3}
       propertyPath: m_Name
       value: Wolf_grisaceo
