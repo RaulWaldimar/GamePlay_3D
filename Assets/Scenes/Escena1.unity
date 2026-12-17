@@ -54071,6 +54071,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6158779129149770646, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 8314964746053638273, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
       propertyPath: m_Name
       value: Fungalido_marron (1)
@@ -59025,6 +59029,17 @@ CapsuleCollider:
   m_Height: 6.765542
   m_Direction: 1
   m_Center: {x: 0, y: 2.0605712, z: 0}
+--- !u!114 &470300797 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1032711058557283370, guid: 61e5c7b6696a66c4896282685b4bc20b, type: 3}
+  m_PrefabInstance: {fileID: 614598010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f5cdf8934ce1745a63f8cf028aae8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &470686274
 GameObject:
   m_ObjectHideFlags: 0
@@ -99764,6 +99779,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3943509271122155026, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 5887092897999460758, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
       propertyPath: m_Name
       value: Fungalido_Blue (2)
@@ -105612,6 +105631,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 424034262}
     m_Modifications:
+    - target: {fileID: 3071474399787939544, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 5735512145476917887, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
       propertyPath: m_Name
       value: Fungalido_green 1 (1)
@@ -151134,6 +151157,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3943509271122155026, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 5887092897999460758, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
       propertyPath: m_Name
       value: Fungalido_Blue (1)
@@ -171595,6 +171622,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Caballero
       objectReference: {fileID: 0}
+    - target: {fileID: 7127690471601305462, guid: fb0d2d05da1dc9c49bff28ff56950413, type: 3}
+      propertyPath: barraVida
+      value: 
+      objectReference: {fileID: 470300797}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -208587,6 +208618,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 424034262}
     m_Modifications:
+    - target: {fileID: 3071474399787939544, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 5735512145476917887, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
       propertyPath: m_Name
       value: Fungalido_green 1 (2)
@@ -507155,6 +507190,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6158779129149770646, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 8314964746053638273, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
       propertyPath: m_Name
       value: Fungalido_marron (3)
@@ -510387,6 +510426,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6158779129149770646, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 8314964746053638273, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
       propertyPath: m_Name
       value: Fungalido_marron (2)
@@ -525378,6 +525421,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6158779129149770646, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
+      propertyPath: jugador
+      value: 
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 8314964746053638273, guid: 7ca432a7aea799d49a84d23f558ca17c, type: 3}
       propertyPath: m_Name
       value: Fungalido_marron
@@ -526079,7 +526126,7 @@ PrefabInstance:
     - target: {fileID: 3071474399787939544, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 5735512145476917887, guid: 1dfdbd4666365c14187b31e39c8c984c, type: 3}
       propertyPath: m_Name
       value: Fungalido_green 1
@@ -526368,7 +526415,7 @@ PrefabInstance:
     - target: {fileID: 3943509271122155026, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
       propertyPath: jugador
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1407378554}
     - target: {fileID: 5887092897999460758, guid: 0544a76b25af0a541bc89aef6befa642, type: 3}
       propertyPath: m_Name
       value: Fungalido_Blue
