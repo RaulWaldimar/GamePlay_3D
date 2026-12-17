@@ -22,6 +22,11 @@ public class Equipar : MonoBehaviour
     void Start()
     {
         Animator ani = GetComponentInChildren<Animator>();
+        if (ani == null || !ani.isHuman)
+        {
+            Debug.LogWarning("[Equipar] El Animator en '" + name + "' no tiene un Avatar Humanoid válido; se omite equipar espada y escudo.");
+            return;
+        }
 
         Transform manoDer = ani.GetBoneTransform(HumanBodyBones.RightHand);
         Transform brazoIzq = ani.GetBoneTransform(HumanBodyBones.LeftLowerArm);

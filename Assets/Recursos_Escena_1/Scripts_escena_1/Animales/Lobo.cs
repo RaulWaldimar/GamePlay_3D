@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class Lobo : MonoBehaviour
+public class Lobo : MonoBehaviour, IDanable
 {
     enum Estado { Merodeo, Persecucion, Ataque, Regreso, Herido, Muerto }
 
@@ -11,14 +11,14 @@ public class Lobo : MonoBehaviour
     public Animator anim;
 
     [Header("Vida")]
-    public int vidaMaxima = 50;
+    public int vidaMaxima = 100;
     public int vidaActual;
 
     [Header("Distancias")]
     public float radioMerodeo = 10f;
-    public float radioAgro = 8f;
-    public float radioLeash = 20f;
-    public float rangoAtaque = 1.8f;
+    public float radioAgro = 10f;
+    public float radioLeash = 22f;
+    public float rangoAtaque = 2.0f;
 
     [Header("Velocidades")]
     public float velCaminar = 1.5f;
@@ -27,14 +27,13 @@ public class Lobo : MonoBehaviour
     [Header("Tiempos")]
     public Vector2 pausaMerodeo = new Vector2(2f, 6f);
     public float cooldownAtaque = 1.5f;
-    public float duracionHerida = 0.8f;
+    public float duracionHerida = 0.5f;
     public Vector2 intervaloIdleVar = new Vector2(5f, 12f);
 
     [Header("Ataque")]
     public int dañoAtaque = 10;
-    public float tiempoDañoEnAtaque = 0.4f;   // segundos tras iniciar la animación
+    public float tiempoDañoEnAtaque = 0.4f;
 
-    // Hashes del Animator
     static readonly int pSpeed     = Animator.StringToHash("Speed");
     static readonly int pIdleVar   = Animator.StringToHash("IdleVar");
     static readonly int pIdleExtra = Animator.StringToHash("IdleExtra");
@@ -44,125 +43,192 @@ public class Lobo : MonoBehaviour
     static readonly int pDead      = Animator.StringToHash("Dead");
 
     NavMeshAgent agent;
+    personaje scriptJugador;
     Vector3 origen;
     Estado estado = Estado.Merodeo;
     float temporizador;
     float proximoAtaque;
     float finHerida;
     float proximoIdleVar;
-    float tiempoDaño = -1f;     // momento en que se aplica el daño del ataque en curso
+    float tiempoDaño = -1f;
+    bool tieneIdleVar, tieneIdleExtra, tieneAttack, tieneAttackVar, tieneHit, tieneDead, tieneSpeed;
+
+    public bool EstaMuerto => estado == Estado.Muerto;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         if (anim == null) anim = GetComponentInChildren<Animator>();
+
         origen = transform.position;
+        if (vidaMaxima <= 0) vidaMaxima = 100;
         vidaActual = vidaMaxima;
         agent.speed = velCaminar;
         temporizador = Random.Range(pausaMerodeo.x, pausaMerodeo.y);
         proximoIdleVar = Time.time + Random.Range(intervaloIdleVar.x, intervaloIdleVar.y);
+
+        tieneSpeed     = CombateUtil.TieneParametro(anim, pSpeed);
+        tieneIdleVar   = CombateUtil.TieneParametro(anim, pIdleVar);
+        tieneIdleExtra = CombateUtil.TieneParametro(anim, pIdleExtra);
+        tieneAttack    = CombateUtil.TieneParametro(anim, pAttack);
+        tieneAttackVar = CombateUtil.TieneParametro(anim, pAttackVar);
+        tieneHit       = CombateUtil.TieneParametro(anim, pHit);
+        tieneDead      = CombateUtil.TieneParametro(anim, pDead);
+
+        BuscarJugador();
+    }
+
+    void BuscarJugador()
+    {
+        if (scriptJugador == null)
+        {
+            scriptJugador = objetivo != null
+                ? objetivo.GetComponentInParent<personaje>()
+                : CombateUtil.BuscarJugador();
+        }
+        if (scriptJugador != null)
+        {
+            objetivo = scriptJugador.transform;
+            CombateUtil.IgnorarColisionConJugador(gameObject, objetivo);
+        }
     }
 
     void Update()
     {
         if (estado == Estado.Muerto) return;
 
-        float distObjetivo = objetivo ? Vector3.Distance(transform.position, objetivo.position) : Mathf.Infinity;
-        float distOrigenObjetivo = objetivo ? Vector3.Distance(origen, objetivo.position) : Mathf.Infinity;
+        if (objetivo == null || scriptJugador == null) BuscarJugador();
+
+        bool jugadorVivo = objetivo != null && (scriptJugador == null || !scriptJugador.muerto);
+        if (objetivo != null)
+            CombateUtil.MantenerDistanciaDelJugador(transform, objetivo, agent, null, 2.2f);
+
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.6f);
+        float distObjetivo = jugadorVivo ? DistanciaHorizontal(transform.position, objetivo.position) : Mathf.Infinity;
+        float distOrigenObjetivo = jugadorVivo ? DistanciaHorizontal(origen, objetivo.position) : Mathf.Infinity;
 
         switch (estado)
         {
             case Estado.Merodeo:
                 Merodear();
                 ActualizarIdleVariado();
-                if (distObjetivo <= radioAgro && distOrigenObjetivo <= radioLeash)
+                if (jugadorVivo && distObjetivo <= radioAgro && distOrigenObjetivo <= radioLeash)
                     IniciarPersecucion();
                 break;
 
             case Estado.Persecucion:
-                if (objetivo == null) { IniciarRegreso(); break; }
-                agent.isStopped = false;
-                agent.SetDestination(objetivo.position);
-                if (Vector3.Distance(transform.position, origen) > radioLeash || distOrigenObjetivo > radioLeash)
+                if (!jugadorVivo) { IniciarRegreso(); break; }
+                if (agent.isOnNavMesh)
+                {
+                    agent.isStopped = false;
+                    Vector3 destino = CombateUtil.PosicionCercaSinEncimarse(transform.position, objetivo.position, 2.35f);
+                    agent.SetDestination(destino);
+                }
+                if (DistanciaHorizontal(transform.position, origen) > radioLeash || distOrigenObjetivo > radioLeash)
                     IniciarRegreso();
-                else if (distObjetivo <= rangoAtaque)
+                else if (distObjetivo <= rangoEfectivo)
                     estado = Estado.Ataque;
                 break;
 
             case Estado.Ataque:
-                if (objetivo == null) { IniciarRegreso(); break; }
-                agent.isStopped = true;
+                if (!jugadorVivo) { IniciarRegreso(); break; }
+                if (agent.isOnNavMesh)
+                {
+                    agent.isStopped = true;
+                    agent.velocity = Vector3.zero;
+                }
                 MirarA(objetivo.position);
 
                 if (Time.time >= proximoAtaque)
                 {
                     proximoAtaque = Time.time + cooldownAtaque;
-                    anim.SetInteger(pAttackVar, Random.Range(0, 2));   // var_0 o var_1
-                    anim.SetTrigger(pAttack);
+                    if (tieneAttackVar) anim.SetInteger(pAttackVar, Random.Range(0, 2));
+                    if (tieneAttack) anim.SetTrigger(pAttack);
                     tiempoDaño = Time.time + tiempoDañoEnAtaque;
                 }
 
-                // Aplicar daño a mitad de la animación
                 if (tiempoDaño > 0f && Time.time >= tiempoDaño)
                 {
                     tiempoDaño = -1f;
-                    if (distObjetivo <= rangoAtaque * 1.3f)
+                    if (distObjetivo <= rangoEfectivo * 1.25f)
                         AplicarDañoAlObjetivo();
                 }
 
-                if (distObjetivo > rangoAtaque * 1.3f) estado = Estado.Persecucion;
+                if (distObjetivo > rangoEfectivo * 1.25f)
+                {
+                    estado = Estado.Persecucion;
+                    if (agent.isOnNavMesh) agent.isStopped = false;
+                }
                 break;
 
             case Estado.Regreso:
-                agent.isStopped = false;
-                agent.speed = velGalope;
-                agent.SetDestination(origen);
-                if (!agent.pathPending && agent.remainingDistance <= 0.5f)
+                if (agent.isOnNavMesh)
+                {
+                    agent.isStopped = false;
+                    agent.speed = velGalope;
+                    agent.SetDestination(origen);
+                    if (!agent.pathPending && agent.remainingDistance <= 0.6f)
+                    {
+                        estado = Estado.Merodeo;
+                        agent.speed = velCaminar;
+                        temporizador = Random.Range(pausaMerodeo.x, pausaMerodeo.y);
+                    }
+                }
+                else
                 {
                     estado = Estado.Merodeo;
-                    agent.speed = velCaminar;
-                    temporizador = Random.Range(pausaMerodeo.x, pausaMerodeo.y);
                 }
                 break;
 
             case Estado.Herido:
-                agent.isStopped = true;
+                if (agent.isOnNavMesh) agent.isStopped = true;
                 if (Time.time >= finHerida)
                 {
-                    agent.isStopped = false;
-                    IniciarPersecucion();
+                    if (agent.isOnNavMesh) agent.isStopped = false;
+                    if (jugadorVivo) IniciarPersecucion();
+                    else estado = Estado.Merodeo;
                 }
                 break;
         }
 
-        // Una sola variable controla Idle / Walk / Run
-        anim.SetFloat(pSpeed, agent.velocity.magnitude, 0.1f, Time.deltaTime);
+        if (tieneSpeed)
+            anim.SetFloat(pSpeed, agent.velocity.magnitude, 0.1f, Time.deltaTime);
     }
 
-    // ---------- Transiciones de estado ----------
+    static float DistanciaHorizontal(Vector3 a, Vector3 b)
+    {
+        a.y = 0f; b.y = 0f;
+        return Vector3.Distance(a, b);
+    }
 
     void IniciarPersecucion()
     {
         estado = Estado.Persecucion;
         agent.speed = velGalope;
-        anim.SetBool(pIdleExtra, false);
+        if (tieneIdleExtra) anim.SetBool(pIdleExtra, false);
     }
 
     void IniciarRegreso()
     {
         estado = Estado.Regreso;
+        tiempoDaño = -1f;
         agent.speed = velGalope;
-        agent.SetDestination(origen);
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+            agent.SetDestination(origen);
+        }
     }
-
-    // ---------- Combate ----------
 
     void AplicarDañoAlObjetivo()
     {
-        // Cambia "Caballero" por el nombre real del script de vida de tu personaje
-        // var vida = objetivo.GetComponent<Caballero>();
-        // if (vida != null) vida.RecibirDaño(dañoAtaque);
-        Debug.Log("Lobo golpea al caballero: " + dañoAtaque);
+        if (scriptJugador != null && !scriptJugador.muerto)
+            scriptJugador.RecibirDano(dañoAtaque);
+    }
+
+    public void RecibirDano(int cantidad)
+    {
+        RecibirDaño(cantidad);
     }
 
     public void RecibirDaño(int cantidad)
@@ -176,27 +242,39 @@ public class Lobo : MonoBehaviour
             return;
         }
 
-        anim.SetTrigger(pHit);
+        if (tieneHit) anim.SetTrigger(pHit);
         estado = Estado.Herido;
         finHerida = Time.time + duracionHerida;
-        tiempoDaño = -1f;   // cancela el golpe en curso
+        tiempoDaño = -1f;
     }
 
     void Morir()
     {
         estado = Estado.Muerto;
-        agent.isStopped = true;
+        CancelInvoke();
+        if (agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+            agent.isStopped = true;
+        }
         agent.enabled = false;
-        anim.SetBool(pDead, true);
-        // Opcional: desactivar collider y destruir el cuerpo después
-        // GetComponent<Collider>().enabled = false;
-        // Destroy(gameObject, 10f);
-    }
+        foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
 
-    // ---------- Idle variado ----------
+        if (tieneDead)
+        {
+            CombateUtil.PrepararAnimatorParaMuerte(anim);
+            anim.SetBool(pDead, true);
+            Destroy(gameObject, 5f);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void ActualizarIdleVariado()
     {
+        if (!tieneIdleExtra) return;
         bool quieto = agent.velocity.sqrMagnitude < 0.01f;
 
         if (!quieto)
@@ -208,19 +286,21 @@ public class Lobo : MonoBehaviour
 
         if (Time.time >= proximoIdleVar)
         {
-            anim.SetInteger(pIdleVar, Random.Range(1, 4));   // Idle_Var1..3
+            if (tieneIdleVar) anim.SetInteger(pIdleVar, Random.Range(1, 4));
             anim.SetBool(pIdleExtra, true);
             proximoIdleVar = Time.time + Random.Range(intervaloIdleVar.x, intervaloIdleVar.y);
             Invoke(nameof(ApagarIdleExtra), 0.2f);
         }
     }
 
-    void ApagarIdleExtra() => anim.SetBool(pIdleExtra, false);
-
-    // ---------- Movimiento ----------
+    void ApagarIdleExtra()
+    {
+        if (tieneIdleExtra) anim.SetBool(pIdleExtra, false);
+    }
 
     void Merodear()
     {
+        if (!agent.isOnNavMesh) return;
         agent.isStopped = false;
         bool llego = !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.2f;
         if (llego)
@@ -229,7 +309,7 @@ public class Lobo : MonoBehaviour
             if (temporizador <= 0f)
             {
                 Vector3 punto = origen + Random.insideUnitSphere * radioMerodeo;
-                if (NavMesh.SamplePosition(punto, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+                if (NavMesh.SamplePosition(punto, out NavMeshHit hit, 4f, NavMesh.AllAreas))
                     agent.SetDestination(hit.position);
                 temporizador = Random.Range(pausaMerodeo.x, pausaMerodeo.y);
             }

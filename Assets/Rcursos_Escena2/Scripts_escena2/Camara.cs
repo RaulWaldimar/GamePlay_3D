@@ -43,6 +43,8 @@ public class Camara : MonoBehaviour
             if (p != null) jugador = p.transform;
         }
 
+        if (jugador == null) return;
+
         yaw = jugador.eulerAngles.y;
         primeraPersona = empezarEnPrimeraPersona;
         AplicarModo();
@@ -59,6 +61,7 @@ public class Camara : MonoBehaviour
 
     void LateUpdate()
     {
+        if (jugador == null) return;
         yaw += Input.GetAxis("Mouse X") * sensibilidadMouse;
         pitch -= Input.GetAxis("Mouse Y") * sensibilidadMouse;
 

@@ -4,9 +4,9 @@ using UnityEngine;
 public class personaje : MonoBehaviour
 {
     [Header("Movimiento")]
-    public float velocidadCaminar = 2f;
-    public float velocidadCorrer = 5f;      // trote (Ctrl)
-    public float velocidadSprint = 8f;      // sprint (Shift)
+    public float velocidadCaminar = 2.5f;
+    public float velocidadCorrer = 4.8f;    // trote (Ctrl)
+    public float velocidadSprint = 5.6f;    // sprint (Shift)
     public float velocidadRotacion = 10f;
     public float fuerzaSalto = 3f;
     public float gravedad = -20f;
@@ -22,6 +22,11 @@ public class personaje : MonoBehaviour
     public float alcanceAtaque = 3.5f;       // distancia máxima del golpe
     public float anguloAtaque = 100f;        // cono delante del caballero
     public float retrasoGolpe = 0.3f;
+
+    [Header("Regeneración fuera de combate")]
+    public float tiempoFueraDeCombate = 4f;  // segundos sin combate antes de regenerar
+    public float intervaloRegeneracion = 4f; // cada cuántos segundos regenera vida
+    public int cantidadRegeneracion = 5;     // medio corazón (5 HP de 100 con 10 corazones)
 
     [Header("Reaparecer")]
     public Transform puntoInicio;            // arrastra aquí tu objeto PuntoInicio
@@ -44,6 +49,8 @@ public class personaje : MonoBehaviour
     private Quaternion rotacionInicial;
     private bool tieneMoverX;
     private bool tieneMoverZ;
+    private float ultimoTiempoCombate = -100f;
+    private float proximoTickRegeneracion;
 
     void Start()
     {
@@ -78,9 +85,14 @@ public class personaje : MonoBehaviour
         Cursor.visible = false;
     }
 
+    bool AnimatorListo()
+    {
+        return animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null;
+    }
+
     bool TieneParametro(string nombre)
     {
-        if (animator == null) return false;
+        if (!AnimatorListo()) return false;
         foreach (var p in animator.parameters)
             if (p.name == nombre) return true;
         return false;
@@ -104,56 +116,69 @@ public class personaje : MonoBehaviour
 
         Combate();
         Mover();
+        RegenerarVida();
+    }
+
+    void RegenerarVida()
+    {
+        if (muerto || vida >= vidaMaxima) return;
+
+        if (Time.time >= ultimoTiempoCombate + tiempoFueraDeCombate &&
+            Time.time >= proximoTickRegeneracion)
+        {
+            vida = Mathf.Min(vidaMaxima, vida + cantidadRegeneracion);
+            if (barraVida != null) barraVida.ActualizarVida(vida);
+            proximoTickRegeneracion = Time.time + intervaloRegeneracion;
+        }
+    }
+
+    void RegistrarCombate()
+    {
+        ultimoTiempoCombate = Time.time;
+        proximoTickRegeneracion = Time.time + tiempoFueraDeCombate;
     }
 
     void Combate()
     {
         bloqueando = Input.GetMouseButton(1);
-        animator.SetBool("bloquear", bloqueando);
+        if (AnimatorListo()) animator.SetBool("bloquear", bloqueando);
 
         if (Input.GetMouseButtonDown(0) && !bloqueando && Time.time >= proximoAtaque)
         {
-            animator.SetTrigger("atacar");
+            RegistrarCombate();
+            if (AnimatorListo()) animator.SetTrigger("atacar");
             proximoAtaque = Time.time + tiempoEntreAtaques;
             StartCoroutine(GolpearConRetraso());
         }
     }
 
-    // Daña a los enemigos que estén delante, por distancia y ángulo
+    // Daña a todos los enemigos que estén delante, por distancia y ángulo
     System.Collections.IEnumerator GolpearConRetraso()
     {
         yield return new WaitForSeconds(retrasoGolpe);
         if (muerto) yield break;
 
-        EnemigoArana[] aranas = FindObjectsByType<EnemigoArana>(FindObjectsSortMode.None);
-        foreach (EnemigoArana a in aranas)
+        MonoBehaviour[] todos = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+        foreach (MonoBehaviour mb in todos)
         {
-            if (EstaEnRango(a.transform))
-                a.RecibirDano(danoAtaque);
-        }
-
-        EnemigoEsqueleto[] esqueletos = FindObjectsByType<EnemigoEsqueleto>(FindObjectsSortMode.None);
-        foreach (EnemigoEsqueleto e in esqueletos)
-        {
-            if (EstaEnRango(e.transform))
-                e.RecibirDano(danoAtaque);
-        }
-
-        Fungalido[] fungalidos = FindObjectsByType<Fungalido>(FindObjectsSortMode.None);
-        foreach (Fungalido f in fungalidos)
-        {
-            if (EstaEnRango(f.transform))
-                f.RecibirDanio(danoAtaque);
+            if (mb is IDanable enemigo && !enemigo.EstaMuerto && EstaEnRango(enemigo.transform))
+            {
+                enemigo.RecibirDano(danoAtaque);
+            }
         }
     }
 
     bool EstaEnRango(Transform objetivo)
     {
+        if (objetivo == null) return false;
+        if (Mathf.Abs(objetivo.position.y - transform.position.y) > 3.5f) return false;
+
         Vector3 hacia = objetivo.position - transform.position;
         hacia.y = 0;
 
-        if (hacia.magnitude > alcanceAtaque) return false;
-        if (hacia.sqrMagnitude < 0.01f) return true;
+        float dist = hacia.magnitude;
+        if (dist > alcanceAtaque) return false;
+        if (dist < 1.2f) return true;
 
         return Vector3.Angle(transform.forward, hacia) <= anguloAtaque / 2f;
     }
@@ -197,7 +222,7 @@ public class personaje : MonoBehaviour
         if (Input.GetButtonDown("Jump") && enSuelo && !bloqueando)
         {
             velocidadVertical.y = Mathf.Sqrt(fuerzaSalto * -2f * gravedad);
-            animator.SetTrigger("saltar");
+            if (AnimatorListo()) animator.SetTrigger("saltar");
         }
 
         velocidadVertical.y += gravedad * Time.deltaTime;
@@ -212,24 +237,34 @@ public class personaje : MonoBehaviour
         controller.Move(movimiento * Time.deltaTime);
 
         // Animaciones
-        float objetivoAnim = hayMovimiento ? valorAnim : 0f;
-        animator.SetFloat("Velocidad", objetivoAnim, 0.1f, Time.deltaTime);
-        animator.SetBool("enSuelo", controller.isGrounded);
+        if (AnimatorListo())
+        {
+            float objetivoAnim = hayMovimiento ? valorAnim : 0f;
+            animator.SetFloat("Velocidad", objetivoAnim, 0.1f, Time.deltaTime);
+            animator.SetBool("enSuelo", controller.isGrounded);
 
-        if (tieneMoverX) animator.SetFloat("MoverX", input.x * valorAnim, 0.1f, Time.deltaTime);
-        if (tieneMoverZ) animator.SetFloat("MoverZ", input.z * valorAnim, 0.1f, Time.deltaTime);
+            if (tieneMoverX) animator.SetFloat("MoverX", input.x * valorAnim, 0.1f, Time.deltaTime);
+            if (tieneMoverZ) animator.SetFloat("MoverZ", input.z * valorAnim, 0.1f, Time.deltaTime);
+        }
     }
 
-    // Fungalido llama a "RecibirDanio" (con i): se redirige a RecibirDano
+    // Fungalido / otros scripts llaman a "RecibirDanio" (int o float): se redirige a RecibirDano
     public void RecibirDanio(int cantidad)
     {
         RecibirDano(cantidad);
+    }
+
+    public void RecibirDanio(float cantidad)
+    {
+        RecibirDano(Mathf.RoundToInt(cantidad));
     }
 
     // Los enemigos llaman a esta función para hacer daño
     public void RecibirDano(int cantidad)
     {
         if (muerto) return;
+
+        RegistrarCombate();
 
         if (bloqueando) cantidad = cantidad / 4;
 
@@ -240,12 +275,12 @@ public class personaje : MonoBehaviour
         {
             vida = 0;
             muerto = true;
-            animator.SetTrigger("morir");
+            if (AnimatorListo()) animator.SetTrigger("morir");
             StartCoroutine(Reaparecer());
         }
         else if (!bloqueando)
         {
-            animator.SetTrigger("dano");
+            if (AnimatorListo()) animator.SetTrigger("dano");
         }
     }
 
@@ -274,8 +309,11 @@ public class personaje : MonoBehaviour
             GestorPiedras.Instancia.Reiniciar();
 
         // Saca al Animator del estado de muerte
-        animator.Rebind();
-        animator.Update(0f);
+        if (AnimatorListo())
+        {
+            animator.Rebind();
+            animator.Update(0f);
+        }
 
         muerto = false;
     }

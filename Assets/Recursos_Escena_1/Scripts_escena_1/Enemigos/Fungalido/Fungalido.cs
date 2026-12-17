@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class Fungalido : MonoBehaviour
+public class Fungalido : MonoBehaviour, IDanable
 {
     [Header("Rangos")]
     public float rangoDeteccion = 12f;
@@ -22,87 +22,136 @@ public class Fungalido : MonoBehaviour
     NavMeshAgent agent;
     Animator anim;
     Transform jugador;
+    personaje scriptJugador;
     Vector3 spawn;
     float esperaHasta, proximoAtaque, proximoIdleExtra;
     bool muerto, enCombate, volviendo;
+    bool tieneSpeed, tieneIdleExtra, tieneAttack, tieneAttackVar, tieneHit, tieneDead;
+
+    public bool EstaMuerto => muerto;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-        if (!agent.isOnNavMesh)
-            Debug.LogWarning("Fungalido: el agente NO está sobre un NavMesh de su Agent Type");
         anim = GetComponentInChildren<Animator>();
         spawn = transform.position;
-        var p = GameObject.FindGameObjectWithTag("Player");
-        if (p) jugador = p.transform;
+        if (vida <= 0) vida = 100;
+
+        tieneSpeed     = CombateUtil.TieneParametro(anim, "Speed");
+        tieneIdleExtra = CombateUtil.TieneParametro(anim, "IdleExtra");
+        tieneAttack    = CombateUtil.TieneParametro(anim, "Attack");
+        tieneAttackVar = CombateUtil.TieneParametro(anim, "AttackVar");
+        tieneHit       = CombateUtil.TieneParametro(anim, "Hit");
+        tieneDead      = CombateUtil.TieneParametro(anim, "Dead");
+
+        BuscarJugador();
         proximoIdleExtra = Time.time + Random.Range(6f, 12f);
+    }
+
+    void BuscarJugador()
+    {
+        if (scriptJugador == null) scriptJugador = CombateUtil.BuscarJugador();
+        if (scriptJugador != null)
+        {
+            jugador = scriptJugador.transform;
+            CombateUtil.IgnorarColisionConJugador(gameObject, jugador);
+        }
     }
 
     void Update()
     {
         if (muerto) return;
-        if (jugador == null)
-        {
-            var p = GameObject.FindGameObjectWithTag("Player");
-            if (p) jugador = p.transform;
-        }
+        if (jugador == null || scriptJugador == null) BuscarJugador();
 
-        float distJ = jugador ? Vector3.Distance(transform.position, jugador.position) : Mathf.Infinity;
-        float distSpawn = Vector3.Distance(transform.position, spawn);
+        bool jugadorVivo = jugador != null && (scriptJugador == null || !scriptJugador.muerto);
+        if (jugador != null)
+            CombateUtil.MantenerDistanciaDelJugador(transform, jugador, agent, null, 1.8f);
+
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
+        float distJ = jugadorVivo ? DistanciaHorizontal(transform.position, jugador.position) : Mathf.Infinity;
+        float distSpawn = DistanciaHorizontal(transform.position, spawn);
+
+        if (!jugadorVivo && enCombate)
+        {
+            enCombate = false;
+            volviendo = true;
+        }
 
         if (volviendo)
         {
-            agent.speed = velCorrer;
-            agent.SetDestination(spawn);
-            if (distSpawn < 1f) { volviendo = false; enCombate = false; vida = 100; }
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = false;
+                agent.speed = velCorrer;
+                agent.SetDestination(spawn);
+            }
+            if (distSpawn < 1.2f) { volviendo = false; enCombate = false; vida = 100; }
         }
-        else if (enCombate || distJ < rangoDeteccion)
+        else if (jugadorVivo && (enCombate || distJ < rangoDeteccion))
         {
             enCombate = true;
             if (distSpawn > rangoLeash || distJ > rangoDeteccion * 2f)
             {
                 volviendo = true;
             }
-            else if (distJ <= rangoAtaque)
+            else if (distJ <= rangoEfectivo)
             {
-                agent.isStopped = true;
+                if (agent.isOnNavMesh)
+                {
+                    agent.isStopped = true;
+                    agent.velocity = Vector3.zero;
+                }
                 Vector3 dir = jugador.position - transform.position; dir.y = 0;
-                if (dir != Vector3.zero)
+                if (dir.sqrMagnitude > 0.001f)
                     transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), 10f * Time.deltaTime);
                 if (Time.time >= proximoAtaque)
                 {
                     proximoAtaque = Time.time + cooldownAtaque;
-                    anim.SetInteger("AttackVar", Random.Range(0, 2));
-                    anim.SetTrigger("Attack");
+                    if (tieneAttackVar) anim.SetInteger("AttackVar", Random.Range(0, 2));
+                    if (tieneAttack) anim.SetTrigger("Attack");
                     Invoke(nameof(AplicarDanio), delayGolpe);
                 }
             }
             else
             {
-                agent.isStopped = false;
-                agent.speed = velCorrer;
-                agent.SetDestination(jugador.position);
+                if (agent.isOnNavMesh)
+                {
+                    agent.isStopped = false;
+                    agent.speed = velCorrer;
+                    Vector3 destino = CombateUtil.PosicionCercaSinEncimarse(transform.position, jugador.position, 1.95f);
+                    agent.SetDestination(destino);
+                }
             }
         }
         else
         {
-            agent.isStopped = false;
-            agent.speed = velCaminar;
-            Patrullar();
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = false;
+                agent.speed = velCaminar;
+                Patrullar();
+            }
         }
 
-        anim.SetFloat("Speed", agent.velocity.magnitude, 0.1f, Time.deltaTime);
+        if (tieneSpeed)
+            anim.SetFloat("Speed", agent.velocity.magnitude, 0.1f, Time.deltaTime);
 
-        if (agent.velocity.magnitude < 0.1f && Time.time > proximoIdleExtra)
+        if (tieneIdleExtra && agent.velocity.magnitude < 0.1f && Time.time > proximoIdleExtra)
         {
             anim.SetTrigger("IdleExtra");
             proximoIdleExtra = Time.time + Random.Range(8f, 15f);
         }
     }
 
+    static float DistanciaHorizontal(Vector3 a, Vector3 b)
+    {
+        a.y = 0f; b.y = 0f;
+        return Vector3.Distance(a, b);
+    }
+
     void Patrullar()
     {
-        if (agent.pathPending || agent.remainingDistance > 0.5f) return;
+        if (!agent.isOnNavMesh || agent.pathPending || agent.remainingDistance > 0.5f) return;
         if (esperaHasta == 0) esperaHasta = Time.time + Random.Range(esperaMin, esperaMax);
         if (Time.time < esperaHasta) return;
         esperaHasta = 0;
@@ -114,37 +163,53 @@ public class Fungalido : MonoBehaviour
         };
 
         Vector3 punto = spawn + Random.insideUnitSphere * radioPatrulla;
-        if (NavMesh.SamplePosition(punto, out NavMeshHit hit, 3f, filtro))
+        if (NavMesh.SamplePosition(punto, out NavMeshHit hit, 6f, filtro))
             agent.SetDestination(hit.position);
-        else
-            Debug.LogWarning("Fungalido: no encontré punto en el NavMesh cerca de " + punto);
     }
 
     void AplicarDanio()
     {
-        if (muerto || jugador == null) return;
-        if (Vector3.Distance(transform.position, jugador.position) <= rangoAtaque + 0.5f)
-            jugador.SendMessage("RecibirDanio", danio, SendMessageOptions.DontRequireReceiver);
+        if (muerto || jugador == null || scriptJugador == null || scriptJugador.muerto) return;
+        float rangoEfectivo = Mathf.Max(rangoAtaque, 2.2f);
+        if (DistanciaHorizontal(transform.position, jugador.position) <= rangoEfectivo + 0.7f)
+            scriptJugador.RecibirDano(danio);
     }
 
-    // Lo llamará el caballero cuando tu compañero termine su parte
+    public void RecibirDano(int cantidad)
+    {
+        RecibirDanio(cantidad);
+    }
+
     public void RecibirDanio(int cantidad)
     {
         if (muerto) return;
         vida -= cantidad;
         enCombate = true;
         if (vida <= 0) { Morir(); return; }
-        anim.SetTrigger("Hit");
+        if (tieneHit) anim.SetTrigger("Hit");
     }
 
     void Morir()
     {
         muerto = true;
-        agent.isStopped = true;
+        CancelInvoke();
+        if (agent.isOnNavMesh)
+        {
+            agent.ResetPath();
+            agent.isStopped = true;
+        }
         agent.enabled = false;
-        foreach (var c in GetComponents<Collider>()) c.enabled = false;
-        anim.SetBool("Dead", true);
-        Destroy(gameObject, 6f);
+        foreach (var c in GetComponentsInChildren<Collider>()) c.enabled = false;
+        if (tieneDead)
+        {
+            CombateUtil.PrepararAnimatorParaMuerte(anim);
+            anim.SetBool("Dead", true);
+            Destroy(gameObject, 5f);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     [ContextMenu("Test Daño")]

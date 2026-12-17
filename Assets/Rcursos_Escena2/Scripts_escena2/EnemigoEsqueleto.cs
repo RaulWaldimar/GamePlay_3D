@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
-public class EnemigoEsqueleto : MonoBehaviour
+public class EnemigoEsqueleto : MonoBehaviour, IDanable
 {
     [Header("Estadísticas")]
     public int vida = 30;
@@ -55,13 +55,24 @@ public class EnemigoEsqueleto : MonoBehaviour
     bool yaProvoco;
     float finProvocacion;
 
+    public bool EstaMuerto => muerto;
+
+    bool AnimatorListo()
+    {
+        return ani != null && ani.isActiveAndEnabled && ani.runtimeAnimatorController != null;
+    }
+
     void Start()
     {
         cc = GetComponent<CharacterController>();
         ani = GetComponentInChildren<Animator>();
 
-        scriptJugador = FindFirstObjectByType<personaje>();
-        if (scriptJugador != null) objetivo = scriptJugador.transform;
+        scriptJugador = CombateUtil.BuscarJugador();
+        if (scriptJugador != null)
+        {
+            objetivo = scriptJugador.transform;
+            CombateUtil.IgnorarColisionConJugador(gameObject, objetivo);
+        }
 
         anguloDeseado = transform.rotation;
     }
@@ -69,6 +80,9 @@ public class EnemigoEsqueleto : MonoBehaviour
     void Update()
     {
         if (muerto) return;
+
+        if (objetivo != null)
+            CombateUtil.MantenerDistanciaDelJugador(transform, objetivo, null, cc, 1.8f);
 
         bool ve = VeAlPersonaje();
         if (ve) ultimaVezVisto = Time.time;
@@ -83,7 +97,7 @@ public class EnemigoEsqueleto : MonoBehaviour
             {
                 yaProvoco = true;
                 finProvocacion = Time.time + tiempoProvocacion;
-                if (ani != null) ani.SetTrigger("provocar");
+                if (AnimatorListo()) ani.SetTrigger("provocar");
             }
 
             if (Time.time < finProvocacion)
@@ -97,7 +111,7 @@ public class EnemigoEsqueleto : MonoBehaviour
             Deambular();
         }
 
-        if (ani != null)
+        if (AnimatorListo())
             ani.SetFloat("Velocidad", velocidadActual, 0.1f, Time.deltaTime);
     }
 
@@ -153,7 +167,8 @@ public class EnemigoEsqueleto : MonoBehaviour
 
         Girar(dir, velocidadGiro);
 
-        if (dist <= distanciaAtaque)
+        float rangoEfectivo = Mathf.Max(distanciaAtaque, 2.2f);
+        if (dist <= rangoEfectivo)
         {
             velocidadActual = 0f;
             AplicarGravedad(Vector3.zero);
@@ -161,7 +176,7 @@ public class EnemigoEsqueleto : MonoBehaviour
             if (Time.time >= proximoAtaque)
             {
                 proximoAtaque = Time.time + tiempoEntreAtaques;
-                if (ani != null) ani.SetTrigger("atacar");
+                if (AnimatorListo()) ani.SetTrigger("atacar");
                 if (scriptJugador != null) scriptJugador.RecibirDano(dano);
             }
         }
@@ -231,11 +246,20 @@ public class EnemigoEsqueleto : MonoBehaviour
         {
             muerto = true;
             velocidadActual = 0f;
-            if (ani != null) ani.SetTrigger("morir");
             cc.enabled = false;
-            Destroy(gameObject, 5f);
+            foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
+            if (CombateUtil.TieneParametro(ani, "morir"))
+            {
+                CombateUtil.PrepararAnimatorParaMuerte(ani);
+                ani.SetTrigger("morir");
+                Destroy(gameObject, 5f);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
-        else if (ani != null)
+        else if (AnimatorListo())
         {
             ani.SetTrigger("dano");
         }
