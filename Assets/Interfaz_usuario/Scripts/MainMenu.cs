@@ -23,9 +23,19 @@ public class MainMenu : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        AudioListener.pause = false;
 
         if (mainMenu != null) mainMenu.SetActive(true);
         if (optionsMenu != null) optionsMenu.SetActive(false);
+
+        if (menuMusic == null)
+            menuMusic = FindFirstObjectByType<AudioSource>();
+
+        if (volumeSlider != null && volumeSlider.onValueChanged.GetPersistentEventCount() == 0)
+            volumeSlider.onValueChanged.AddListener(SetVolume);
+
+        if (fullscreenToggle != null && fullscreenToggle.onValueChanged.GetPersistentEventCount() == 0)
+            fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
 
         // Cargar y aplicar volumen guardado (por defecto 0.6)
         float savedVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePrefKey, 0.6f));
@@ -36,6 +46,9 @@ public class MainMenu : MonoBehaviour
             volumeSlider.maxValue = 1f;
             volumeSlider.SetValueWithoutNotify(savedVolume);
         }
+
+        if (menuMusic != null && !menuMusic.isPlaying)
+            menuMusic.Play();
 
         // Cargar y aplicar pantalla completa guardada
         bool savedFullscreen = PlayerPrefs.GetInt(FullscreenPrefKey, Screen.fullScreen ? 1 : 0) == 1;
