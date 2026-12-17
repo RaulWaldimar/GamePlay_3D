@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0fc0e277cca47cb41adb75a8612e779a
+guid: 791d8fac961690448aa467cf4dbae86f
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -115,10 +115,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 176906
-  packageName: "Ultimate Nature \u2013 Starter"
-  packageVersion: 1.3.0
-  assetPath: "Assets/InnerverseInteractive/Ultimate Nature \u2013 Starter/Demo/Scenes/Forest/UNS_Demo/ReflectionProbe-1.exr"
-  uploadId: 964150
