@@ -101,7 +101,7 @@ public class LoboAlfa : MonoBehaviour
                     tAtaque = cooldownAtaque;
                     // 25% de probabilidad de golpe crítico
                     anim.SetTrigger(Random.value < 0.25f ? "Crit" : "Attack");
-                    // El daño real se aplica con un Animation Event -> AplicarDanio()
+                    Invoke(nameof(Golpe), 0.5f); // momento del impacto
                 }
                 break;
 
@@ -176,17 +176,17 @@ public class LoboAlfa : MonoBehaviour
                 Quaternion.LookRotation(d), 8f * Time.deltaTime);
     }
 
-    // Llamar desde un Animation Event en el clip AttackUnarmed / CombatCritical
-    public void AplicarDanio()
+    void Golpe()
     {
-        if (estado == Estado.Muerto) return;
-        if (Vector3.Distance(transform.position, jugador.position) <= radioAtaque * 1.3f)
-        {
-            // Ajusta al nombre de tu script de vida del caballero, por ejemplo:
-            // jugador.GetComponent<VidaCaballero>()?.RecibirDanio(danio);
-            Debug.Log("Lobo golpea al jugador: " + danio);
-        }
+        if (estado != Estado.Ataque) return;
+        if (Vector3.Distance(transform.position, jugador.position) > radioAtaque * 1.3f) return;
+
+        var p = jugador.GetComponent<personaje>();
+        if (p != null) p.RecibirDano(danio);
     }
+
+    // Queda vacía para que un Animation Event antiguo no dé error ni golpee dos veces
+    public void AplicarDanio() { }
 
     public void RecibirDanio(int cantidad)
     {
@@ -196,6 +196,7 @@ public class LoboAlfa : MonoBehaviour
         if (vida <= 0)
         {
             estado = Estado.Muerto;
+            CancelInvoke();
             agente.ResetPath();
             agente.enabled = false;
             anim.SetBool("Dead", true);

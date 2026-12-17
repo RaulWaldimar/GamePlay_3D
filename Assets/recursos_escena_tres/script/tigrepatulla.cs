@@ -6,6 +6,10 @@ public class tigrepatulla : MonoBehaviour
     [Header("Jugador")]
     public Transform jugador;
 
+    [Header("Vida")]
+    public int vida = 100;
+    bool muerto;
+
     [Header("Patrulla")]
     public float radioRango = 15f;
     public float velocidadCaminar = 1.4f;
@@ -67,6 +71,8 @@ public class tigrepatulla : MonoBehaviour
 
     void Update()
     {
+        if (muerto) return;
+
         float velocidad = 0f;
 
         if (jugador != null)
@@ -102,8 +108,7 @@ public class tigrepatulla : MonoBehaviour
                 if (!golpeDado && jugador != null && DistanciaPlana(jugador.position) <= distanciaAtaque)
                 {
                     golpeDado = true;
-                    jugador.SendMessage("RecibirDanio", danio, SendMessageOptions.DontRequireReceiver);
-                    Debug.Log("Tigre dio un manotazo: " + danio);
+                    HacerDanio();
                 }
                 if (Time.time >= finFase)
                 {
@@ -139,6 +144,33 @@ public class tigrepatulla : MonoBehaviour
             animator.SetFloat("Vert", vert, 0.1f, Time.deltaTime);
             animator.SetFloat("State", persiguiendo ? 1f : 0f, 0.1f, Time.deltaTime);
         }
+    }
+
+    public void RecibirDanio(int cantidad)
+    {
+        if (muerto) return;
+
+        vida -= cantidad;
+        if (vida <= 0)
+        {
+            muerto = true;
+            cc.enabled = false;
+            if (animator != null) animator.enabled = false;
+            transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 90f); // cae de costado
+            Destroy(gameObject, 3f); // desaparece a los 3 segundos
+        }
+        else persiguiendo = true; // si lo golpeas, te persigue
+    }
+
+    void HacerDanio()
+    {
+        personaje p = jugador.GetComponent<personaje>();
+        if (p != null)
+        {
+            p.RecibirDano((int)danio);
+            Debug.Log("Tigre dio un manotazo: " + danio);
+        }
+        else Debug.LogWarning("Tigre: el jugador no tiene el script personaje.");
     }
 
     void Reproducir(AudioClip clip)

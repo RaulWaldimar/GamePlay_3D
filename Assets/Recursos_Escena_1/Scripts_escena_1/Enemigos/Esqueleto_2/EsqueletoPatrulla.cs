@@ -164,16 +164,14 @@ public class EsqueletoPatrulla : MonoBehaviour
         }
     }
 
-    // Se ejecuta cuando el golpe "conecta". Ajusta el 0.5f de arriba al clip
-    // (o llámalo desde un Animation Event si prefieres precisión).
+    // Se ejecuta cuando el golpe "conecta"
     void Golpe()
     {
         if (estado != Estado.Ataque || objetivo == null) return;
         if (Distancia(transform.position, objetivo.position) > rangoAtaque + 0.6f) return;
 
-        // Cambia esto por la vida real del caballero (el script que tu compañero hizo):
-        // objetivo.GetComponent<VidaCaballero>()?.RecibirDanio(danio);
-        Debug.Log($"{name} golpea al caballero por {danio}");
+        var p = objetivo.GetComponent<personaje>();
+        if (p != null) p.RecibirDano((int)danio);
     }
 
     // ---------- REGRESO (evade) ----------

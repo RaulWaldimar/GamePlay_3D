@@ -138,6 +138,30 @@ public class personaje : MonoBehaviour
             if (EstaEnRango(e.transform))
                 e.RecibirDano(danoAtaque);
         }
+
+        foreach (EsqueletoPatrulla s in FindObjectsByType<EsqueletoPatrulla>(FindObjectsSortMode.None))
+        {
+            if (EstaEnRango(s.transform))
+                s.RecibirDanio(danoAtaque);
+        }
+
+        foreach (LoboAlfa l in FindObjectsByType<LoboAlfa>(FindObjectsSortMode.None))
+        {
+            if (EstaEnRango(l.transform))
+                l.RecibirDanio(danoAtaque);
+        }
+
+        foreach (tigrepatulla t in FindObjectsByType<tigrepatulla>(FindObjectsSortMode.None))
+        {
+            if (EstaEnRango(t.transform))
+                t.RecibirDanio(danoAtaque);
+        }
+
+        foreach (Esqueleto_1 c in FindObjectsByType<Esqueleto_1>(FindObjectsSortMode.None))
+        {
+            if (EstaEnRango(c.transform))
+                c.RecibirDanio(danoAtaque);
+        }
     }
 
     bool EstaEnRango(Transform objetivo)

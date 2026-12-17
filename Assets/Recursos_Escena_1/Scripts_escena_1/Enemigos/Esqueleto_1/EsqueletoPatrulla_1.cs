@@ -15,7 +15,12 @@ public class Esqueleto_1 : MonoBehaviour
     public float rangoDeteccion = 8f;
     public float rangoAtaque = 2.5f;
     public float velocidadCorrer = 3f;
-    public float cooldownAtaque = 0.5f;
+    public float cooldownAtaque = 1.5f;
+
+    [Header("Daño y vida")]
+    public int danio = 10;
+    public int vida = 100;
+    bool muerto;
 
     float tiempoUltimoAtaque;
     int rutina;
@@ -46,6 +51,7 @@ public class Esqueleto_1 : MonoBehaviour
 
     void Update()
     {
+        if (muerto) return;
         Comportamiento_Esqueleto1();
     }
 
@@ -80,11 +86,12 @@ public class Esqueleto_1 : MonoBehaviour
                     ani.SetBool("run", false);
                     ani.SetBool("walk", false);
 
-                    if (Time.time - tiempoUltimoAtaque >= cooldownAtaque)
+                    // Mínimo 1 segundo entre golpes para que no te mate al instante
+                    if (Time.time - tiempoUltimoAtaque >= Mathf.Max(cooldownAtaque, 1f))
                     {
                         ani.SetTrigger("attack");
                         tiempoUltimoAtaque = Time.time;
-                        Debug.Log("Esqueleto ataca. Distancia: " + dist);
+                        Invoke(nameof(Golpe), 0.5f); // momento del impacto
                     }
                 }
                 return; // salta el comportamiento de patrulla
@@ -132,6 +139,37 @@ public class Esqueleto_1 : MonoBehaviour
                 controller.SimpleMove(transform.forward * velocidad);
                 ani.SetBool("walk", true);
                 break;
+        }
+    }
+
+    // El golpe que te quita vida
+    void Golpe()
+    {
+        if (muerto || jugador == null) return;
+
+        Vector3 dir = jugador.position - transform.position;
+        dir.y = 0;
+        if (dir.magnitude > rangoAtaque + 0.5f) return;
+
+        personaje p = jugador.GetComponent<personaje>();
+        if (p != null) p.RecibirDano(danio);
+        else Debug.LogWarning("Esqueleto_1: el jugador no tiene el script personaje.");
+    }
+
+    // El caballero llama a esta función
+    public void RecibirDanio(int cantidad)
+    {
+        if (muerto) return;
+
+        vida -= cantidad;
+        if (vida <= 0)
+        {
+            muerto = true;
+            CancelInvoke();
+            controller.enabled = false;
+            if (ani != null) ani.enabled = false;
+            transform.rotation = Quaternion.Euler(-90f, transform.eulerAngles.y, 0f); // cae de espaldas
+            Destroy(gameObject, 3f);
         }
     }
 }
