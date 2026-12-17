@@ -3123,6 +3123,37 @@ Transform:
   - {fileID: 2508072115001002976}
   m_Father: {fileID: 9083224231599751212}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5525969708874819612
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6726001032294739350}
+  m_Layer: 0
+  m_Name: Ojos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6726001032294739350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5525969708874819612}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.532, z: 0.369}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2234558496674659577}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5533536831279132659
 GameObject:
   m_ObjectHideFlags: 0
@@ -3214,6 +3245,7 @@ Transform:
   - {fileID: 694691471937217736}
   - {fileID: 6668324303223949091}
   - {fileID: 3591029389516805550}
+  - {fileID: 6726001032294739350}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &2601817361498718386
@@ -3276,13 +3308,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   espadaPrefab: {fileID: 1531339535813399235, guid: e18213b527e9be54d9513ce2dd5f3b67, type: 3}
-  escudoPrefab: {fileID: 2016411294937309850, guid: b7f0edf49b0582c428fe30ccbd831a2b, type: 3}
+  escudoPrefab: {fileID: 6949215650327422248, guid: 3f1bf1eb280a42941acb0134eccf563b, type: 3}
   posEspada: {x: -0.1, y: 0, z: 0}
   rotEspada: {x: 111, y: 0, z: 0}
   escalaEspada: {x: 1, y: 1, z: 1}
   posEscudo: {x: -0.3, y: -0.02, z: 0}
   rotEscudo: {x: -50, y: 229, z: -50}
-  escalaEscudo: {x: 1, y: 1, z: 1}
+  escalaEscudo: {x: 1.4, y: 1.4, z: 1}
 --- !u!114 &7127690471601305462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3302,11 +3334,6 @@ MonoBehaviour:
   fuerzaSalto: 2
   gravedad: -20
   camara: {fileID: 0}
-  offset: {x: 0, y: 2, z: -4}
-  sensibilidadMouse: 3
-  suavizadoCamara: 10
-  limiteAbajo: -10
-  limiteArriba: 60
   vidaMaxima: 100
   tiempoEntreAtaques: 0.6
   velocidadBloqueando: 1.5
